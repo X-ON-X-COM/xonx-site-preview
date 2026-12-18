@@ -49,13 +49,17 @@ export default function homeCases() {
         const services = (await readdir(`${root}services`, { withFileTypes: true }))
           .filter((d) => d.isDirectory() && d.name !== 'img')
           .map((d) => [`services/${d.name}/index.html`, common]);
-        for (const [file, style] of [['index.html', common + '\n' + desktopOnly], ['m.html', common], ...services]) {
+        // The home page and the industry pages (scripts/import-pages.mjs) are
+        // responsive too. m.html is only a redirect to the home page now.
+        const pages = ['index.html', 'industries/fashion/index.html', 'industries/investments/index.html', 'industries/miltech/index.html']
+          .map((f) => [f, common + '\n' + desktopOnly]);
+        for (const [file, style] of [...pages, ...services]) {
           const path = `${root}${file}`;
           await writeFile(path, inject(await readFile(path, 'utf8'), file, { ...parts, style }));
         }
         await rm(fragDir, { recursive: true });
         const n = (parts.cards.match(/class="xx-pcard"/g) || []).length;
-        logger.info(`${n} cases placed on index.html, m.html and ${services.length} service pages`);
+        logger.info(`${n} cases placed on ${pages.length} pages and ${services.length} service pages`);
       },
     },
   };

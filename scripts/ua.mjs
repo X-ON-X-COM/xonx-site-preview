@@ -201,7 +201,7 @@ function enPage(src, enPath, uaPath, uaLink) {
 
 function uaPage(src, t, enPath, uaPath, enLink) {
   let out = t.html(src);
-  out = out.replace(/<html lang="en">/, '<html lang="uk">');
+  out = out.replace(/<html lang="en"/, '<html lang="uk"');
   // Relative asset paths (img/…, js/…) would point into /ua/; make them absolute.
   out = out.replace(/(\s(?:src|srcset|poster)=")(?![a-z]+:|\/|#)([^"]+)"/gi, '$1/$2"');
   // Links inside the site that have a Ukrainian page.
@@ -262,8 +262,6 @@ export default function ua() {
         const t = translator(table);
         const pages = [
           ['/', 'index.html', '/ua/', '/ua/', '/'],
-          // m.html carries the home page's canonical; so does its Ukrainian copy.
-          ['/', 'm.html', '/ua/', '/ua/m.html', '/m.html'],
           ['/cases/', 'cases/index.html', '/ua/cases/', '/ua/cases/', '/cases/'],
         ];
         for (const slug of await readdir(`${root}cases`, { withFileTypes: true })) {

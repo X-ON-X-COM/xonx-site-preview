@@ -1,28 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-proto-page="home-standalone-real-headlines-insights-images-cookies.html">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>
-/* Viewport switch. Must stay below the viewport meta above: until that meta is
-   parsed a phone reports innerWidth 980, which sent phones to the wrong build.
-   screen.width is not affected by the meta at all, so the smaller of the two is
-   the honest number. ?full forces desktop, ?m forces mobile. */
-(function () {
-  try {
-    if (new URLSearchParams(location.search).has('full')) return;
-    var w = Math.min(window.innerWidth || Infinity,
-                     (window.screen && window.screen.width) || Infinity);
-    if (w <= 768) location.replace('m.html?v=20260916g' + location.hash);
-  } catch (e) {}
-})();
-</script>
 <title>X-ON-X | New market launch</title>
 <meta name="description" content="X-ON-X. Boutique law firm. Partners to Ukrainian founders building international businesses. Fashion, Investments, Miltech. Legal500, ITR, Forbes Next-250">
 <link rel="canonical" href="https://www.x-on-x.com/">
-<link rel="alternate" media="only screen and (max-width: 768px)" href="https://www.x-on-x.com/m.html">
 <link rel="icon" href="/favicon.ico?v=20260916d" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=20260916d" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=20260916d">
@@ -40,6 +25,19 @@
 <meta name="twitter:title" content="X-ON-X | New market launch">
 <meta name="twitter:description" content="X-ON-X. Boutique law firm. Partners to Ukrainian founders building international businesses. Fashion, Investments, Miltech. Legal500, ITR, Forbes Next-250">
 <meta name="twitter:image" content="https://www.x-on-x.com/img/og.jpg?v=20260916h">
+<script>
+/* Added on import (scripts/import-pages.mjs): the designer's pages ask the
+   prototype's frame to open another page; on the site that is a page load. */
+(function () {
+  var U = {"home-standalone-real-headlines-insights-images-cookies.html":"/","about-v4_EN.html":"/about/","contacts-standalone-v3.html":"/contacts/","industry-fashion-v2.html":"/industries/fashion/","industry-investments.html":"/industries/investments/","industry-miltech-v2.html":"/industries/miltech/","service-entering-new-market-standalone.html":"/services/entering-new-market/","service-fundraising-standalone.html":"/services/fundraising/","service-buyingselling-standalone.html":"/services/buying-selling-assets/","service-partnerships-standalone.html":"/services/forming-partnerships/","service-business-ownership-standalone.html":"/services/business-ownership/","service-relocation-standalone.html":"/services/relocation/","service-investment-portfolio-standalone.html":"/services/investment-portfolio/","service-succession-standalone.html":"/services/succession/"};
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (e.source !== window || !d || d.type !== 'navigate') return;
+    var u = U[d.page];
+    if (u) location.href = u + (d.hash ? '#' + d.hash : '');
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
@@ -677,27 +675,10 @@ body { background: var(--cream) !important; }
 .xx-section--graphite > .xx-section__inner,
 .xx-closing__inner, .xx-footer__inner { max-width: 1440px !important; }
 
-/* v24: the side gutter the full-bleed layout forgot. The tinted bands drop their
-   own horizontal padding on purpose, so the band colour runs edge to edge, and
-   their inner column was left with padding 0. Above 1440px nobody noticed: the
-   max-width kept the text off the edge. At exactly 1440, and on every laptop
-   narrower than that, the headings sat flush against the window. 48 is the
-   figure .xx-section itself uses, so the bands now line up with the sections
-   that never lost their padding. */
-.xx-section--warm > .xx-section__inner,
-.xx-section--graphite > .xx-section__inner,
-.xx-section--how-stats > .xx-section__inner,
-.xx-closing__inner,
-.xx-footer__inner,
-.xx-footer__bot { padding-left: 48px; padding-right: 48px; box-sizing: border-box; }
-
 /* ── SHOWCASE (Legora-style auto-cycling tabs) ── */
 .xx-showcase { max-width: 1440px; margin: 0 auto; padding: 72px 0 96px; position: relative; }
 .xx-showcase--band { max-width: none; padding: 72px 0 96px; background: #FFFEFA; }
 .xx-showcase--band > * { max-width: 1440px; margin-left: auto; margin-right: auto; padding-left: 0; padding-right: 0; box-sizing: border-box; }
-/* v24, continued: same 48px gutter. This has to sit after the rule above,
-   which zeroes the padding at the same specificity. */
-.xx-showcase, .xx-showcase--band > * { padding-left: 48px; padding-right: 48px; }
 .xx-showcase__head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 4px; }
 .xx-showcase__label { font: var(--t-mono-sm); letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg3); display: flex; align-items: center; gap: 10px; }
 .xx-showcase__label::before { content: ''; width: 8px; height: 8px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 0 4px rgba(201,255,51,0.18); }
@@ -775,11 +756,6 @@ body { background: var(--cream) !important; }
 
 /* v25: Hero fills screen */
 .xx-hero { min-height: calc(100vh - 72px) !important; justify-content: center; }
-/* 16.09.2026: the hero dock («What brings you here?») is absolute at bottom: 32px and
-   stands about 140px tall, but the hero kept only 100px of bottom padding, so on a
-   short window (about 720px and less) the centred CTA row landed under the dock's
-   label. Desktop only: below 920px the dock is static and in flow. */
-@media (min-width: 921px) { .xx-hero { padding-bottom: 196px !important; } }
 
 /* v25: How We Work dividers grey */
 .xx-how-stat { border-top-color: var(--gray) !important; }
@@ -845,7 +821,7 @@ body { background: var(--cream) !important; }
 .xx-hero-tile--fashion .xx-hero-tile__num { color: var(--lime-text); }
 .xx-hero-dock :where(span, a, div) { text-shadow: none !important; }
 
-/* v27: Photo treatment — no zoom, filter only */
+/* v27: Photo treatment – no zoom, filter only */
 .xx-pcard__media img { filter: grayscale(0.6) contrast(1.05) brightness(1.02) !important; transform: none !important; }
 .xx-pcard.active .xx-pcard__media img, .xx-pcard:hover .xx-pcard__media img { filter: grayscale(0.25) contrast(1.06) brightness(1.02) !important; transform: none !important; }
 .xx-pcard__media::after { background: linear-gradient(135deg, rgba(0,238,255,0.32) 0%, rgba(201,255,51,0.20) 50%, rgba(201,51,255,0.24) 100%) !important; opacity: 1 !important; }
@@ -1056,7 +1032,7 @@ body { background: var(--cream) !important; }
 }
 .xx-showcase--v35 .xx-pcard__cap .xx-pcard__cat { color: var(--lime) !important; margin: 0 0 8px !important; }
 .xx-showcase--v35 .xx-pcard__cap .xx-pcard__title { color: #fff !important; font-family: var(--font-sans) !important; font-size: 15px !important; font-weight: 400 !important; line-height: 1.5 !important; }
-/* Full contrast plaque behind caption — insights only */
+/* Full contrast plaque behind caption – insights only */
 [data-showcase="insights"] .xx-pcard.active .xx-pcard__cap, [data-showcase="insights"] .xx-pcard:hover .xx-pcard__cap { background: rgba(17,17,22,0.78) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important; }
 .xx-showcase--v35 .xx-pcard__cap .xx-pcard__stat { margin-top: 12px !important; }
 .xx-showcase--v35 .xx-pcard__cap .xx-pcard__num { color: var(--lime) !important; font-family: var(--font-mono) !important; font-size: 22px !important; font-weight: 700 !important; }
@@ -1160,30 +1136,1130 @@ body { background: var(--cream) !important; }
   overflow: hidden !important;
 }
 
-/* ── Mail addresses are links ───────────────────────────────────────────────
-   The closing block's addresses were plain text and the footer's was wired to
-   href="#", which the capture-phase handler turns into the "coming soon"
-   modal. They are mailto links now; the modal handler only swallows an exact
-   href="#", so these reach the mail app.                                    */
-.xx-closing__partner-mail a {
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(17, 17, 22, 0.25);
-  padding-bottom: 1px;
-}
-.xx-closing__partner-mail a:hover { border-bottom-color: currentColor; }
+/* ── POPUP OVERLAY SYSTEM ── */
+.xx-page.dimmed { filter: brightness(0.65); pointer-events: none; }
 
-/* ── The nav's "What We Do" jumps to its section ────────────────────────────
-   The other nav items have no page to go to yet and stay on href="#", which
-   the capture-phase handler turns into the "coming soon" modal. This one has
-   a section, so it carries the same target as the hero's ghost button, and the
-   section reserves room for the sticky nav bar so the landing is not tucked
-   underneath it.                                                            */
-#what-we-do { scroll-margin-top: 88px; }
+.popup-backdrop { position: fixed; inset: 0; background: rgba(17,17,22,0.45); z-index: 100; opacity: 0; pointer-events: none; transition: opacity 400ms ease; }
+.popup-backdrop.active { opacity: 1; pointer-events: all; }
+
+.popup { position: fixed; top: 0; left: 0; width: min(880px, 100vw); height: 100vh; background: #FDFCFA; z-index: 101; transform: translateX(-100%); transition: transform 450ms cubic-bezier(.4,0,.2,1); overflow-y: auto; overscroll-behavior: contain; box-shadow: 12px 0 60px rgba(17,17,22,0.18); border-radius: 0; }
+.popup.active { transform: translateX(0); }
+.popup :where(h1,h2,h3,h4,h5,h6,p,span,a,em,strong,li,blockquote) { text-shadow: none !important; }
+
+.popup__close-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: flex-end; padding: 20px 32px 0; }
+.popup__close { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 50%; background: rgba(253,252,250,0.92); backdrop-filter: blur(8px); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 200ms; color: var(--fg3); font-size: 22px; line-height: 1; font-family: var(--font-sans); transform: scaleY(-1); }
+.popup__close:hover { background: var(--graphite); color: var(--cream); border-color: var(--graphite); }
+
+.popup__hero { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; margin-top: -60px; }
+.popup__hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block; filter: grayscale(0.15) contrast(1.04) brightness(1.02); }
+#popup-bazhane .popup__hero img { object-position: center 70% !important; }
+.popup__hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(0,238,255,0.18) 0%, rgba(201,255,51,0.10) 50%, rgba(201,51,255,0.14) 100%); mix-blend-mode: soft-light; opacity: 0.6; }
+.popup__hero-gradient { position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to top, rgba(17,17,22,0.72) 0%, transparent 100%); pointer-events: none; }
+.popup__hero-meta { position: absolute; bottom: 28px; left: 40px; right: 40px; z-index: 2; }
+.popup__hero-cat { font: var(--t-mono-xs); letter-spacing: 1.5px; text-transform: uppercase; color: var(--lime); margin-bottom: 10px; display: block; }
+.popup__hero-title { font: 300 36px/1.15 var(--font-serif); letter-spacing: -0.5px; color: #fff; margin: 0; }
+
+.popup__stats { display: flex; gap: 32px; flex-wrap: wrap; padding: 28px 40px; border-bottom: 1px solid var(--border); }
+.popup__stat { display: flex; flex-direction: column; gap: 4px; }
+.popup__stat-num { font: var(--t-mono-lg); color: var(--lime-text); }
+.popup__stat-label { font: var(--t-mono-xs); letter-spacing: 1px; text-transform: uppercase; color: var(--fg3); }
+
+.popup__stats--single { display: flex; align-items: baseline; gap: 12px; }
+.popup__stats--single .popup__stat { flex-direction: row; align-items: baseline; gap: 10px; }
+.popup__stats--single .popup__stat-num { font: 700 48px/1 var(--font-mono); color: var(--lime-text); }
+.popup__stats--single .popup__stat-label { font: var(--t-mono-sm); letter-spacing: 1.5px; }
+
+.popup__sidebar-info { padding: 28px 40px; background: rgba(240,237,230,0.35); border-bottom: 1px solid var(--border); }
+.popup__sidebar-info h4 { font: var(--t-mono-sm); letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg3); margin-bottom: 14px; }
+.popup__info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.popup__info-label { font: var(--t-mono-xs); letter-spacing: 1px; text-transform: uppercase; color: var(--fg3); margin-bottom: 4px; }
+.popup__info-value { font: var(--t-body); font-size: 14px; color: var(--fg1); }
+
+.popup__body { padding: 36px 40px 28px; max-width: 680px; }
+.popup__body h2 { font: 500 26px/1.2 var(--font-serif); letter-spacing: -0.3px; color: var(--fg1); margin: 36px 0 14px; }
+.popup__body h2:first-child { margin-top: 0; }
+.popup__body h3 { font: 500 20px/1.25 var(--font-serif); color: var(--fg1); margin: 28px 0 10px; }
+.popup__body p { font: var(--t-body); color: var(--fg2); margin-bottom: 16px; }
+.popup__body p strong { color: var(--fg1); font-weight: 600; }
+.popup__body ul, .popup__body ol { font: var(--t-body); color: var(--fg2); margin: 0 0 16px 20px; }
+.popup__body li { margin-bottom: 6px; }
+.popup__body blockquote { border-left: 3px solid var(--lime); padding: 14px 20px; margin: 24px 0; background: rgba(201,255,51,0.04); }
+.popup__body blockquote p { font: italic 400 16px/1.6 var(--font-serif); color: var(--fg1); margin: 0; }
+.popup__pullquote { font: 300 28px/1.3 var(--font-serif); color: var(--fg1); border-left: 3px solid var(--lime); padding: 8px 0 8px 24px; margin: 0 0 32px; }
+
+.popup__related { padding: 32px 40px 40px; border-top: 1px solid var(--border); }
+.popup__related h4 { font: var(--t-mono-sm); letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg3); margin-bottom: 18px; }
+.popup__related-row { display: flex; gap: 16px; }
+.popup__related-card { flex: 1 1 0; min-width: 0; text-decoration: none; color: inherit; cursor: pointer; border-radius: 4px; overflow: hidden; transition: transform 250ms ease; }
+.popup__related-card:hover { transform: translateY(-3px); text-decoration: none; }
+.popup__related-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; filter: grayscale(0.5) contrast(1.04) brightness(1.02); transition: filter 350ms; }
+.popup__related-card:hover img { filter: grayscale(0.15) contrast(1.05) brightness(1.02); }
+.popup__related-card-cat { font: var(--t-mono-xs); letter-spacing: 1px; text-transform: uppercase; color: var(--lime-text); margin: 10px 0 4px; }
+.popup__related-card-title { font-family: var(--font-sans); font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--fg1); }
+
+.popup__cta-section { padding: 32px 40px 40px; background: var(--graphite); color: var(--cream); border-radius: 0 0 10px 10px; }
+.popup__cta-section h3 { font: 300 28px/1.2 var(--font-serif); letter-spacing: -0.3px; color: #fff; margin-bottom: 8px; }
+.popup__cta-section p { font: var(--t-body); color: rgba(255,255,255,0.55); margin-bottom: 20px; }
+.popup__cta-section .xx-btn { background: var(--lime); color: var(--graphite); border-color: var(--lime); border-radius: 999px; }
+.popup__cta-section .xx-btn:hover { background: #d4ff5e; }
+
+.popup__drag-handle { display: none; }
+
+/* ── MOBILE POPUP – BOTTOM SHEET ── */
+@media (max-width: 920px) {
+  .popup {
+    width: 100vw !important;
+    height: 96vh !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(100%) !important;
+    transition: transform 420ms cubic-bezier(.32,.72,.24,1) !important;
+    box-shadow: 0 -12px 60px rgba(17,17,22,0.25);
+    -webkit-overflow-scrolling: touch;
+  }
+  .popup.active {
+    transform: translateY(0) !important;
+  }
+  .popup__drag-handle {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0 4px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #FDFCFA;
+    border-radius: 20px 20px 0 0;
+  }
+  .popup__drag-handle::before {
+    content: '';
+    width: 36px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+  .popup__close-bar {
+    padding: 8px 20px 0 !important;
+    position: sticky;
+    top: 28px;
+    z-index: 6;
+  }
+  .popup__close {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 22px !important;
+  }
+  .popup__hero {
+    aspect-ratio: 16/10 !important;
+    margin-top: -52px !important;
+  }
+  .popup__hero-title {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+  }
+  .popup__hero-meta {
+    left: 20px !important;
+    right: 20px !important;
+    bottom: 20px !important;
+  }
+  .popup__body,
+  .popup__meta-bar,
+  .popup__stats,
+  .popup__sidebar-info,
+  .popup__related,
+  .popup__cta-section {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .popup__meta-bar {
+    gap: 12px !important;
+  }
+  .popup__stats {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+  }
+  .popup__info-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .popup__related-row {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 12px !important;
+    padding-bottom: 8px !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .popup__related-row::-webkit-scrollbar { display: none; }
+  .popup__related-card {
+    flex: 0 0 72% !important;
+    scroll-snap-align: start !important;
+  }
+  .popup__pullquote {
+    font-size: 20px !important;
+    padding-left: 18px !important;
+  }
+  .popup__body h2 {
+    font-size: 22px !important;
+  }
+  .popup__cta-section {
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 0 !important;
+  }
+  .popup-backdrop.active {
+    background: rgba(17,17,22,0.55);
+  }
+}
+
 </style>
-<!-- Who we are, in the one format machines read without guessing. Every value
-     here is already visible on the page or in a public ranking profile; nothing
-     is asserted that a reader cannot check. -->
+
+<style id="hero-v2-minimal">
+/* ── HERO v2: minimalist full-bleed, static visual (video-ready) ── */
+.xx-hmin {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  margin-top: -72px;              /* slide under the floating nav pill (16px gap + 56px pill) */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 140px 24px 0; text-align: center; color: #fff;
+  background: #2a2620;            /* fallback while the image loads */
+  z-index: 2 !important;
+}
+.xx-hmin__media { position: absolute; inset: 0; z-index: -2; }
+.xx-hmin__media img, .xx-hmin__media video {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block;
+}
+.xx-hmin__shade {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 46%, rgba(14,12,10,0.55) 0%, rgba(14,12,10,0) 100%),
+    linear-gradient(180deg, rgba(14,12,10,0.38) 0%, rgba(14,12,10,0.12) 35%, rgba(14,12,10,0.22) 65%, rgba(14,12,10,0.72) 100%);
+}
+.xx-hmin__content { max-width: 980px; margin: auto 0; padding: 40px 0; }
+.xx-hmin__eyebrow {
+  font: 400 12px/1 var(--font-mono); letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.85); margin-bottom: 28px;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.xx-hmin__eyebrow .dot { color: var(--lime); font-size: 10px; }
+.xx-hmin__title {
+  font-family: var(--font-serif); font-weight: 300; font-size: clamp(52px, 8.4vw, 128px);
+  line-height: 0.95; letter-spacing: -0.02em; margin: 0; color: #fff;
+}
+.xx-hmin__title em { font-style: italic; font-weight: 300; color: rgba(255,255,255,0.72); }
+.xx-hmin__lede {
+  font: 400 clamp(16px, 1.5vw, 20px)/1.55 var(--font-sans);
+  color: rgba(255,255,255,0.88); margin: 28px auto 0; max-width: 560px;
+}
+.xx-hmin__ctas { margin-top: 40px; display: inline-flex; align-items: center; gap: 28px; }
+.xx-hmin__ctas .xx-btn { border-radius: 999px; padding: 15px 28px; font-size: 11px; }
+.xx-hmin__ctas .xx-btn--primary:hover { box-shadow: 0 0 0 6px rgba(201,255,51,0.18); }
+.xx-hmin__textlink {
+  font: 400 11px/1 var(--font-mono); letter-spacing: 1px; text-transform: uppercase;
+  color: #fff; text-decoration: none; padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.45); transition: border-color 200ms ease;
+}
+.xx-hmin__textlink:hover { border-color: var(--lime); }
+
+.xx-hmin__foot {
+  width: 100%; max-width: 1440px; padding: 22px 48px 28px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  display: flex; align-items: center; gap: 32px;
+}
+.xx-hmin__foot-label {
+  flex: none; font: 400 10px/1 var(--font-mono); letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+.xx-hmin__links { flex: 1; display: flex; justify-content: space-between; gap: 20px; }
+.xx-hmin__link {
+  font: 400 11px/1.3 var(--font-mono); letter-spacing: 0.8px; text-transform: uppercase;
+  color: rgba(255,255,255,0.86); text-decoration: none; white-space: nowrap;
+  transition: color 180ms ease;
+}
+.xx-hmin__link:hover { color: var(--lime); }
+
+/* no letterpress shadows on the photo hero */
+.xx-page .xx-hmin :where(h1, p, span, a, em, div) { text-shadow: 0 1px 24px rgba(0,0,0,0.25) !important; }
+.xx-page .xx-hmin .xx-btn, .xx-page .xx-hmin .xx-btn * { text-shadow: none !important; }
+
+/* FIX dark line on the left: closed popups are parked at translateX(-100%) but kept their
+   12px 0 60px shadow, which bled onto the left edge of the viewport (8 popups stacked). */
+.popup { box-shadow: none !important; transition: transform 450ms cubic-bezier(.4,0,.2,1), box-shadow 300ms ease !important; }
+.popup.active { box-shadow: 12px 0 60px rgba(17,17,22,0.18) !important; }
+
+/* nav sits over the photo: keep its glass pill above the hero */
+.xx-nav { z-index: 60 !important; }
+
+@media (max-width: 1100px) {
+  .xx-hmin__foot { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 24px 24px; }
+  .xx-hmin__links { flex-wrap: wrap; justify-content: flex-start; gap: 10px 22px; }
+}
+@media (max-width: 640px) {
+  .xx-hmin { padding: 120px 16px 0; }
+  .xx-hmin__media img, .xx-hmin__media video { object-position: 38% 50%; }
+  .xx-hmin__ctas { flex-direction: column; gap: 20px; }
+  .xx-hmin__foot { padding: 18px 0 22px; }
+  .xx-hmin__links { gap: 10px 18px; }
+}
+</style>
+
+<style id="hero-v3-nav">
+/* sticky nav fix: overflow:hidden on .xx-page made it the scroll container, so the nav never stuck.
+   clip keeps the same visual cropping without breaking position:sticky. */
+.xx-page { overflow: clip !important; }
+
+/* ── NAV v3: transparent over the hero, no plaque ── */
+.xx-nav {
+  background: transparent !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  width: 100% !important; max-width: none !important;
+  height: 72px !important; margin: 0 !important; padding: 0 48px !important;
+  top: 0 !important;
+  transition: background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease;
+}
+.xx-nav__wordmark, .xx-nav__link, .xx-lang strong { color: #fff !important; }
+.xx-nav__link { font-size: 11px !important; letter-spacing: 1.2px !important; opacity: 0.86; transition: opacity 200ms ease, color 200ms ease; }
+.xx-nav__link:hover { opacity: 1; color: var(--lime) !important; }
+.xx-lang { color: rgba(255,255,255,0.6) !important; }
+.xx-nav__brand svg line { stroke: #fff; transition: stroke 300ms ease; }
+.xx-nav :where(span, a, strong) { text-shadow: 0 1px 16px rgba(0,0,0,0.35) !important; }
+
+/* once scrolled past the hero, the menu needs a backing to stay readable over cream sections */
+.xx-nav.is-solid {
+  background: rgba(250, 250, 245, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important; -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  box-shadow: 0 1px 0 rgba(17,17,22,0.06) !important;
+}
+.xx-nav.is-solid .xx-nav__wordmark, .xx-nav.is-solid .xx-nav__link, .xx-nav.is-solid .xx-lang strong { color: var(--fg1) !important; }
+.xx-nav.is-solid .xx-lang { color: var(--fg3) !important; }
+.xx-nav.is-solid .xx-nav__brand svg line { stroke: #111; }
+.xx-nav.is-solid :where(span, a, strong) { text-shadow: none !important; }
+
+/* top shade so white menu text holds on the brighter sky */
+.xx-hmin__shade {
+  background:
+    linear-gradient(180deg, rgba(14,12,10,0.45) 0%, rgba(14,12,10,0) 160px),
+    radial-gradient(ellipse 60% 45% at 50% 46%, rgba(14,12,10,0.55) 0%, rgba(14,12,10,0) 100%),
+    linear-gradient(180deg, rgba(14,12,10,0.38) 0%, rgba(14,12,10,0.12) 35%, rgba(14,12,10,0.22) 65%, rgba(14,12,10,0.72) 100%) !important;
+}
+</style>
+
+<style id="hero-v4-copy">
+/* headline is now a full sentence: smaller than the two-word v2/v3 title */
+.xx-hmin__title { font-size: clamp(44px, 6.2vw, 96px) !important; line-height: 1.0 !important; }
+.xx-hmin__lede { max-width: 620px !important; }
+/* thin CTA: same size as the menu's "Come on in" */
+.xx-hmin__ctas { margin-top: 36px !important; }
+.xx-hmin__ctas .xx-btn { padding: 8px 16px !important; font-size: 10px !important; }
+</style>
+
+<style id="hero-v10-kyiv-london">
+.xx-hmin__lede { max-width: 720px !important; }
+.xx-hmin { --split: 50%; touch-action: pan-y; }
+/* London (C04): zoomed 1.25x onto the Gherkin and the Scalpel so they fill the right half at the scale of the monument;
+   the distant river view sits behind the divider at a 50% split and shows when dragging left */
+.xx-hmin__media img { object-position: 50% 50% !important; transform: scale(1.25) !important; transform-origin: 83.3% 84.4% !important; }
+/* Colour match (client: Kyiv too bright, London too gloomy/dreamy). Both meet at a clear daylight blue:
+   London lifted (contrast, brightness) and its pink haze re-tinted blue in the sky only (colour blend, fades out by 80%);
+   Kyiv calmed (less saturation, turquoise nudged to blue). */
+.xx-hmin__media img { filter: contrast(1.18) brightness(1.06) saturate(1.15) !important; }
+.xx-hmin__media::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color;
+  background: linear-gradient(180deg, rgba(50,110,190,0.95) 0%, rgba(50,110,190,0.8) 40%, rgba(50,110,190,0.3) 62%, rgba(50,110,190,0) 80%); }
+.xx-hsplit__kyiv img { filter: saturate(0.55) brightness(0.98) hue-rotate(10deg); }
+.xx-hsplit__kyiv { position: absolute; inset: 0; z-index: -2; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.xx-hsplit__kyiv img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block;
+  /* Kyiv: fixed framing (does not move while dragging). Full frame, shifted left so the Independence Monument and
+     Maidan square sit in the left half. The divider stops at 76% so the shifted photo never shows an empty edge. */
+  transform: translateX(-23.6%); }
+.xx-hmin__content { position: relative; z-index: 2; }
+.xx-hmin__foot { position: relative; z-index: 2; }
+/* divider: thin line behind the copy, round knob in the open area under the CTAs */
+.xx-hsplit__line { position: absolute; top: 72px; /* starts under the menu */ bottom: 0; left: var(--split); z-index: 1; width: 1px; margin-left: -0.5px;
+  background: rgba(255,255,255,0.7); box-shadow: 0 0 12px rgba(0,0,0,0.25); pointer-events: none; }
+.xx-hsplit__knob { position: absolute; left: clamp(26px, var(--split), calc(100% - 26px)); /* stays on screen at the edges */ bottom: 128px; z-index: 3; width: 44px; height: 44px; margin-left: -22px;
+  display: grid; place-items: center; border-radius: 50%; color: #fff; cursor: ew-resize;
+  background: rgba(14,12,10,0.28); border: 1px solid rgba(255,255,255,0.75);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease; }
+.xx-hsplit__knob:hover, .xx-hmin.is-dragging .xx-hsplit__knob { border-color: var(--lime); transform: scale(1.06); }
+.xx-hsplit__knob:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.xx-hmin.is-near, .xx-hmin.is-dragging { cursor: ew-resize; }
+.xx-hmin.is-dragging { user-select: none; }
+.xx-hsplit__tag { position: absolute; bottom: 140px; z-index: 2; pointer-events: none;
+  font: 400 10px/1 var(--font-mono); letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.85);
+  transition: opacity 200ms ease; }
+.xx-hsplit__tag--kyiv { left: 48px; }
+.xx-hsplit__tag--london { right: 48px; }
+@media (max-width: 640px) {
+  .xx-hsplit__knob { bottom: auto; top: 96px; }
+  .xx-hsplit__tag { bottom: auto; top: 110px; }
+  .xx-hsplit__tag--kyiv { left: 16px; } .xx-hsplit__tag--london { right: 16px; }
+}
+</style>
+
+<style id="hero-v9-recognitions">
+.xx-recog {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 40px;
+  padding: 28px 0 28px 48px;
+  background: var(--cream);
+  border-bottom: 1px solid rgba(17,17,22,0.06);
+}
+.xx-recog__label {
+  flex: none; font: 400 10px/1 var(--font-mono); letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--fg3);
+}
+.xx-recog__viewport {
+  flex: 1; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+}
+.xx-recog__track {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; width: max-content;
+  /* own compositor layer + 3D transform = sub-pixel motion without stutter */
+  will-change: transform; backface-visibility: hidden; transform: translate3d(0,0,0);
+  animation: xx-recog-scroll 70s linear infinite;
+}
+.xx-recog:hover .xx-recog__track { animation-play-state: paused; }
+@keyframes xx-recog-scroll { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.xx-recog__item { display: flex; align-items: center; padding: 0 54px; }
+/* any logo colour (black, purple, currentColor) → one light grey */
+.xx-recog__item img { display: block; width: auto; filter: brightness(0); opacity: 0.32; transition: opacity 200ms ease; }
+.xx-recog__item:hover img { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .xx-recog__track { animation: none; } }
+@media (max-width: 640px) {
+  .xx-recog { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px 0 22px 16px; }
+  .xx-recog__viewport { width: 100%; }
+  .xx-recog__item { padding: 0 34px; }
+}
+</style>
+
+<style id="hero-v11-LB06">
+/* London = LB06: bus already sits in the right half at a 50% split, so no zoom. Light grade only:
+   a touch brighter, and the cloudy sky (top third) tinted towards the Kyiv blue so the halves match */
+.xx-hmin__media img { transform: none !important; filter: brightness(1.06) saturate(1.08) !important; object-position: 50% 50% !important; }
+.xx-hmin__media::after { background: linear-gradient(180deg, rgba(50,110,190,0.7) 0%, rgba(50,110,190,0.45) 18%, rgba(50,110,190,0) 32%) !important; }
+</style>
+
+<style id="hero-v12-hover">
+/* v12: divider moves on hover, not drag – no grab cursor, no knob */
+.xx-hmin, .xx-hmin.is-near { cursor: auto; }
+.xx-hsplit__tag { transition: opacity 300ms ease; }
+/* CTAs: centre the gap between "Contact us" and "What we do" on the 50/50 line, not the pair as a block
+   (the button is wider than the link, so a centred block put the line through the button) */
+@media (min-width: 641px) {
+  .xx-hmin__ctas { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 28px; width: 100%; }
+  .xx-hmin__ctas > :first-child { justify-self: end; }
+  .xx-hmin__ctas > :last-child { justify-self: start; }
+}
+/* "What brings you here?": label on its own line above; services 1–4 packed against the centre line from the left,
+   5–8 from the right, same 20px spacing everywhere, so the 50/50 line sits in the middle of the gap between 4 and 5.
+   Type scales down on narrower laptops so the longer left group (1–4) never runs past the page margin. */
+.xx-hmin__links-half { display: contents; }
+@media (min-width: 1101px) {
+  .xx-hmin__foot { flex-direction: column; align-items: stretch; gap: 14px; }
+  .xx-hmin__foot-label { align-self: flex-start; text-align: left; }   /* page margin, under the KYIV tag, clear of the line */
+  .xx-hmin__links { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .xx-hmin__links-half { display: flex; gap: 20px; }
+  .xx-hmin__links-half--l { justify-content: flex-end; padding-right: 10px; }
+  .xx-hmin__links-half--r { justify-content: flex-start; padding-left: 10px; }
+  .xx-hmin__link { font-size: clamp(8px, calc(0.96vw - 3.2px), 11px); letter-spacing: 0.073em; }
+}
+/* Kyiv keeps its v10 framing up to 76%; past that (long headline lines) the photo slides along with the line
+   so its right edge never shows – replaces the old 76% drag stop */
+.xx-hsplit__kyiv img { transform: translateX(max(-23.6%, calc(var(--split) - 100%))); }
+</style>
+
+<style id="hero-v13-st-pauls">
+/* London = St Paul's west front, City towers behind. The cathedral sits in the middle of the photo, so the whole
+   frame is shifted right by 25% to put it in the centre of the London half at a 50% split. The empty strip this
+   leaves on the left is always under the Kyiv layer: when the divider moves left of 25% the photo moves with it. */
+.xx-hmin__media img { transform: translateX(min(25%, var(--split))) !important; }
+</style>
+<style>.review-bar,.comment-zone,.section-label{display:none!important}.xx-page{margin-top:0!important}.xx-hero-wrap .xx-nav{margin-top:0!important}</style><style id="hero-v7">
+/* ═══ v7 hero: one sky for both cities, aligned horizon, magazine grain, headline on the sky ═══ */
+/* sky = Kyiv's sky as currently displayed, shared by both photos (their own skies are cut out) */
+.xx-hmin { background: linear-gradient(180deg, rgb(54,101,162) 0%, rgb(54,102,162) 1.3%, rgb(55,104,165) 2.6%, rgb(57,110,169) 3.9%, rgb(58,112,171) 5.1%, rgb(58,112,172) 6.4%, rgb(58,112,173) 7.7%, rgb(58,113,174) 9.0%, rgb(59,115,175) 10.3%, rgb(59,116,176) 11.6%, rgb(60,118,177) 12.9%, rgb(61,120,179) 14.1%, rgb(61,121,180) 15.4%, rgb(62,123,181) 16.7%, rgb(62,124,182) 18.0%, rgb(63,125,182) 19.3%, rgb(63,127,184) 20.6%, rgb(64,129,185) 21.9%, rgb(65,131,187) 23.1%, rgb(65,133,188) 24.4%, rgb(66,135,189) 25.7%, rgb(66,136,190) 27.0%, rgb(67,138,191) 28.3%, rgb(68,140,193) 29.6%, rgb(69,143,194) 30.9%, rgb(69,144,195) 32.1%, rgb(70,146,196) 33.4%, rgb(70,147,196) 34.7%, rgb(70,149,197) 36.0%, rgb(71,151,198) 37.3%, rgb(71,151,199) 38.6%, rgb(72,152,199) 39.9%, rgb(72,154,200) 41.1%, rgb(72,156,200) 42.4%, rgb(73,157,200) 43.7%, rgb(73,159,201) 45.0%, rgb(74,161,202) 46.3%, rgb(76,164,203) 47.6%, rgb(98,170,204) 48.9%, rgb(117,176,206) 50.1%, rgb(129,180,207) 51.4%, rgb(139,184,209) 52.7%, rgb(146,187,210) 54.0%, rgb(152,190,211) 55.3%, rgb(155,191,210) 56.6%, rgb(161,194,209) 57.9%, rgb(165,195,209) 59.1%, rgb(168,195,207) 60.4%, rgb(168,195,207) 68.0%, rgb(168,195,207) 100%) !important; justify-content: flex-start !important; }
+.xx-hmin__media::after { display: none !important; }
+/* London only right of the divider (Kyiv's sky is transparent) */
+.xx-hmin__media { clip-path: inset(0 0 0 var(--split)); }
+/* horizons on one line at 68.0%: London zoomed ×1.0 from its bottom-left corner (covers the bottom; its left edge follows the divider, so no gap at any split
+   or screen ratio), Kyiv zoomed ×1.286 from its top edge */
+.xx-hmin__media img { transform: translateX(min(34%, var(--split))) scale(1.0) !important; transform-origin: 0% 100% !important; }
+.xx-hsplit__kyiv img { transform: translateX(max(-23.6%, calc(var(--split) - 100%))) scale(1.286) !important; transform-origin: 20% 0% !important; }
+/* grain over sky + both photos */
+.xx-hmin__shade::after { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.6 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); background-size: 220px 220px; mix-blend-mode: overlay; opacity: 0.42; }
+/* headline up, onto the sky */
+.xx-hmin__content { margin: -32px 0 auto !important; padding-top: 0 !important; }
+/* divider runs all the way to the top */
+.xx-hsplit__line { top: 0 !important; }
+/* hero CTA: lime outline at rest, solid lime on hover (top-right CTA stays solid) */
+.xx-hmin__ctas .xx-btn--primary { background: transparent !important; color: #fff !important; border: 1.5px solid var(--lime) !important; box-shadow: none; transition: background 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+.xx-hmin__ctas .xx-btn--primary:hover { background: var(--lime) !important; color: var(--graphite) !important; box-shadow: 0 0 0 6px rgba(201,255,51,0.18); }
+/* top menu text = "What brings you here?" links */
+.xx-nav__link { font: 400 11px/1.3 var(--font-mono) !important; letter-spacing: 0.8px !important; }
+@media (min-width: 1101px) { .xx-nav__link { font-size: clamp(8px, calc(0.96vw - 3.2px), 11px) !important; letter-spacing: 0.073em !important; } }
+</style>
+<style id="hero-line-from-buttons">
+/* divider: from just above the CTA buttons to just above the "What brings you here?" strip (values set by script) */
+@media (min-width: 641px) { .xx-hsplit__line { top: var(--line-top, 0px) !important; bottom: var(--line-bot, 0px) !important; height: auto !important; } }
+</style>
+<style id="proto-layout-v7">
+@media (min-width: 921px) {
+  #what-we-do, .xx-section--how-stats > .xx-section__inner, .xx-closing__inner { max-width: 1304px !important; width: calc(100% - 96px) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+  /* Insights and Recent Matters: exactly as on the industry pages (1400 px box, 48 px padding each side) */
+  .xx-showcase.xx-showcase--v35 > .xx-showcase__head, .xx-showcase.xx-showcase--v35 > .xx-showcase__tabs, .xx-showcase.xx-showcase--v35 > .xx-showcase__track {
+    max-width: 1400px !important; width: auto !important; margin-left: auto !important; margin-right: auto !important; padding-left: 48px !important; padding-right: 48px !important; box-sizing: border-box !important; }
+  #what-we-do > .xx-section__inner { max-width: none !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .xx-footer__inner { max-width: 1416px !important; width: calc(100% - 96px) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .xx-footer__bot { max-width: 1304px !important; width: calc(100% - 96px) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+}
+</style>
+<style id="proto-mobile">
+.xx-nav__burger, .xx-nav__mobile-menu, .xx-trigger-btn__expand-icon { display: none; }
+/* ============================================================
+   MOBILE RESPONSIVE — max-width: 768px
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* ── Global container padding ── */
+  .xx-section--warm > .xx-section__inner,
+  .xx-section--graphite > .xx-section__inner,
+  .xx-section--how-stats > .xx-section__inner,
+  .xx-closing__inner,
+  .xx-footer__inner,
+  .xx-footer__bot { padding-left: 20px !important; padding-right: 20px !important; }
+  .xx-showcase--band > * { padding-left: 20px !important; padding-right: 20px !important; }
+
+  /* ── Nav with burger menu ── */
+  .xx-nav {
+    width: calc(100% - 24px) !important;
+    padding: 0 16px !important;
+    height: 48px !important;
+    top: 8px !important;
+    margin-top: 8px !important;
+  }
+  .xx-nav__links { display: none !important; }
+  .xx-nav__right .xx-lang { display: none !important; }
+  .xx-nav__right > .xx-btn { display: none !important; }
+  /* Burger icon — X-ON-X style: two hairlines + small lime dot */
+  .xx-nav__burger {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2.5px !important;
+    cursor: pointer !important;
+    padding: 10px 6px !important;
+    margin-left: 4px !important;
+  }
+  .xx-nav__burger span {
+    display: block !important;
+    width: 16px !important;
+    height: 0.5px !important;
+    background: var(--fg1) !important;
+    border-radius: 0 !important;
+    transition: transform 300ms ease, opacity 200ms ease !important;
+  }
+  .xx-nav__burger span:nth-child(2) {
+    width: 3px !important;
+    height: 3px !important;
+    border-radius: 50% !important;
+    background: var(--lime) !important;
+  }
+  /* Mobile menu overlay */
+  .xx-nav__mobile-menu {
+    display: none;
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    background: rgba(250, 250, 245, 0.97) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    z-index: 100 !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 80px 32px 40px !important;
+    gap: 0 !important;
+  }
+  .xx-nav__mobile-menu.open { display: flex !important; }
+  .xx-nav__mobile-menu a {
+    font-family: var(--font-serif) !important;
+    font-size: 32px !important;
+    font-weight: 400 !important;
+    color: var(--fg1) !important;
+    text-decoration: none !important;
+    padding: 14px 0 !important;
+    letter-spacing: -0.5px !important;
+    display: block !important;
+    width: 100% !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .xx-nav__mobile-menu a:last-of-type { border-bottom: none !important; }
+  .xx-nav__mobile-menu .xx-nav__mobile-cta {
+    margin-top: 32px !important;
+    border-radius: 999px !important;
+    font-size: 10px !important;
+    padding: 12px 24px !important;
+    align-self: flex-start !important;
+    letter-spacing: 0.5px !important;
+  }
+  .xx-nav__mobile-close {
+    position: absolute !important;
+    top: 20px !important; right: 24px !important;
+    font-size: 28px !important;
+    cursor: pointer !important;
+    color: var(--fg1) !important;
+    background: none !important;
+    border: none !important;
+    padding: 8px !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 300 !important;
+  }
+
+  /* ── Hero ── */
+  .xx-hero {
+    padding: 48px 20px 80px !important;
+    min-height: auto !important;
+  }
+  .xx-hero__inner { max-width: none !important; }
+  .xx-hero__inner--split {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 40px !important;
+    align-items: flex-start !important;
+  }
+  .xx-hero h1 {
+    font-size: 48px !important;
+    line-height: 1 !important;
+    letter-spacing: -1.5px !important;
+  }
+  .xx-hero__lede { font-size: 16px !important; margin-bottom: 24px !important; }
+  .xx-hero__right {
+    padding-top: 0 !important;
+    max-width: none !important;
+  }
+  .xx-hero__mono { font-size: 14px !important; }
+  .xx-hero__monoblock { display: none !important; }
+  .xx-hero__logo-word { font-size: 18px !important; letter-spacing: 4px !important; }
+
+  /* ── Hero CTAs: inline compact, placed after chips via order ── */
+  .xx-cta-dock { height: auto !important; flex-wrap: nowrap !important; }
+  .xx-cta-dock--home {
+    flex-direction: row !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    order: 10 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    margin-top: 24px !important;
+    width: auto !important;
+    display: flex !important;
+  }
+  .xx-cta-dock--home .xx-btn {
+    flex: 0 0 auto !important;
+    font-size: 10px !important;
+    padding: 12px 56px !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    border-radius: 999px !important;
+  }
+  /* Move CTAs after the chips (London · Kyiv) by reordering */
+  .xx-hero__inner--split { display: flex !important; flex-direction: column !important; gap: 24px !important; align-items: flex-start !important; }
+  .xx-hero__left { display: contents !important; }
+  .xx-hero__logo { order: 1 !important; }
+  .xx-hero__eyebrow { order: 2 !important; }
+  .xx-hero h1 { order: 3 !important; }
+  .xx-hero__leftlede { order: 4 !important; }
+  .xx-hero__right { order: 5 !important; display: contents !important; }
+  .xx-hero__monoblock { order: 6 !important; }
+  .xx-hero__chips {
+    order: 7 !important;
+    margin-top: 0 !important;
+    border-top: none !important;
+    padding-top: 0 !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 0 !important;
+    column-gap: 28px !important;
+  }
+  .xx-hero__chips > span {
+    border-top: 1px solid #fff !important;
+    padding-top: 6px !important;
+    display: inline-block !important;
+  }
+  /* Hide eyebrow on mobile */
+  .xx-hero__eyebrow { display: none !important; }
+  /* Break lede into two lines */
+  .xx-hero__lede br.mobile-break { display: inline !important; }
+  /* Remove blue tap highlight on trigger buttons */
+  .xx-trigger-btn,
+  .xx-lanes .xx-trigger-dock .xx-trigger-btn {
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none !important;
+  }
+  .xx-cta-dock--home { order: 8 !important; }
+
+  /* ── Hero dock: hidden on mobile ── */
+  .xx-hero-dock {
+    display: none !important;
+  }
+  .xx-hero-dock__rail {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+  .xx-hero-tile {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    padding: 8px 16px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--border) !important;
+    background: rgba(255,255,255,0.6) !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+  .xx-hero-tile:hover {
+    background: rgba(255,255,255,0.9) !important;
+  }
+  .xx-hero-tile__name {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  .xx-hero-tile__name::after { display: none !important; }
+
+  /* ── Carousels: switch to horizontal scroll ── */
+  .xx-showcase--v35 .xx-showcase__track {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory !important;
+  }
+  .xx-showcase--v35 .xx-pcard {
+    flex: 0 0 82% !important;
+    scroll-snap-align: start !important;
+    opacity: 1 !important;
+  }
+  .xx-showcase--v35 .xx-pcard.active { flex-grow: 0 !important; }
+  .xx-showcase--v35 .xx-pcard__media { height: auto !important; min-height: 0 !important; aspect-ratio: 3 / 4 !important; }
+  .xx-showcase--v35 .xx-pcard__cap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* Hide tab bar on mobile — topic shown on picture instead */
+  .xx-showcase--v35 .xx-showcase__tabs {
+    display: none !important;
+  }
+
+  /* ── Showcase band padding ── */
+  .xx-showcase--band {
+    padding: 48px 0 64px !important;
+  }
+
+  /* ── What We Do section ── */
+  .xx-section--warm { padding-top: 72px !important; padding-bottom: 72px !important; }
+  .xx-section__head { margin-bottom: 36px !important; }
+  .xx-section__lead { font-size: 14px !important; margin-bottom: 36px !important; }
+  /* ── Collapsible trigger plaques — mobile rebuild ── */
+  .xx-lanes .xx-trigger-dock {
+    all: unset !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .xx-lanes .xx-trigger-dock .xx-trigger-btn {
+    all: unset !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    padding: 12px 16px !important;
+    background: rgba(255,255,255,0.7) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    box-sizing: border-box !important;
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none !important;
+  }
+  .xx-lanes .xx-trigger-btn__num {
+    display: none !important;
+  }
+  .xx-lanes .xx-trigger-btn__title {
+    all: unset !important;
+    display: block !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    color: var(--fg1) !important;
+    cursor: pointer !important;
+  }
+  .xx-lanes .xx-trigger-btn__title::after {
+    all: unset !important;
+    display: none !important;
+  }
+  .xx-lanes .xx-trigger-btn__desc,
+  .xx-lanes .xx-trigger-btn__tags,
+  .xx-lanes .xx-trigger-btn__arrow {
+    display: none !important;
+  }
+  /* Expanded state */
+  .xx-lanes .xx-trigger-btn.expanded {
+    background: rgba(255,255,255,0.92) !important;
+    border-color: rgba(201,255,51,0.3) !important;
+  }
+  .xx-lanes .xx-trigger-btn.expanded .xx-trigger-btn__desc {
+    display: block !important;
+    flex-basis: 100% !important;
+    font-family: var(--font-sans) !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    color: var(--fg2) !important;
+    margin: 10px 0 8px !important;
+  }
+  .xx-lanes .xx-trigger-btn.expanded .xx-trigger-btn__tags {
+    display: flex !important;
+    flex-basis: 100% !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+    align-items: center !important;
+    margin-bottom: 4px !important;
+  }
+  .xx-lanes .xx-trigger-btn__tag {
+    display: inline !important;
+    font: var(--t-mono-xs) !important;
+    font-size: 9px !important;
+    letter-spacing: 1.2px !important;
+    text-transform: uppercase !important;
+    color: var(--fg3) !important;
+  }
+  .xx-lanes .xx-trigger-btn__tag + .xx-trigger-btn__tag::before {
+    content: ' · ' !important;
+    color: var(--fg3) !important;
+  }
+  .xx-lanes .xx-trigger-btn.expanded .xx-trigger-btn__arrow {
+    display: inline-flex !important;
+    width: 28px !important; height: 28px !important;
+    align-self: flex-start !important;
+    margin-top: 4px !important;
+  }
+  /* +/− icon at right edge — direct child of btn */
+  .xx-lanes .xx-trigger-btn__expand-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 50% !important;
+    border: 1px solid var(--border) !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 300 !important;
+    font-size: 14px !important;
+    color: var(--fg3) !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
+    margin-left: 12px !important;
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease !important;
+  }
+  .xx-lanes .xx-trigger-btn.expanded .xx-trigger-btn__expand-icon {
+    background: var(--lime) !important;
+    color: var(--fg1) !important;
+    border-color: var(--lime) !important;
+  }
+  .xx-lane__head { flex-direction: column !important; gap: 8px !important; }
+  .xx-lane__name { font-size: 24px !important; }
+
+  /* ── How We Work ── */
+  .xx-section--how-stats { padding: 64px 0 !important; }
+  .xx-how-stats {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  .xx-how-stats__left {
+    position: static !important;
+  }
+  .xx-how-stats__heading {
+    font-size: 40px !important;
+    line-height: 1.05 !important;
+  }
+  .xx-how-stat__number { font-size: 40px !important; }
+
+  /* ── Closing CTA ── */
+  .xx-closing { padding: 72px 0 !important; }
+  .xx-closing__inner {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+  }
+  .xx-closing h2 { font-size: 40px !important; }
+  .xx-closing__body { font-size: 15px !important; }
+  .xx-closing__side {
+    border-left: none !important;
+    border-top: 1px solid var(--border) !important;
+    padding-left: 0 !important;
+    padding-top: 32px !important;
+  }
+
+  /* ── All CTA buttons: consistent lime pill style ── */
+  .xx-btn--primary {
+    border-radius: 999px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.5px !important;
+    padding: 12px 56px !important;
+  }
+  .xx-closing .xx-cta-dock {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+  .xx-closing .xx-cta-dock .xx-btn {
+    height: auto !important;
+    width: auto !important;
+    padding: 12px 56px !important;
+    font-size: 10px !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+    min-width: 0 !important;
+  }
+  .xx-footer .xx-cta-dock {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+  .xx-footer .xx-cta-dock .xx-btn {
+    height: auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 12px 56px !important;
+    font-size: 10px !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+  }
+
+  /* ── Footer ── */
+  .xx-footer { padding: 48px 0 24px !important; }
+  .xx-footer__inner {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px !important;
+  }
+  .xx-footer__brand { grid-column: 1 / -1 !important; }
+  .xx-footer__brand h3 { font-size: 24px !important; }
+  .xx-footer__bot {
+    flex-direction: column !important;
+    gap: 8px !important;
+    text-align: center !important;
+    margin-top: 32px !important;
+  }
+}
+
+/* ============================================================
+   SMALL MOBILE — max-width: 480px
+   ============================================================ */
+@media (max-width: 480px) {
+  .xx-hero h1 { font-size: 36px !important; }
+  .xx-hero__logo-word { font-size: 16px !important; }
+  .xx-trigger-dock { grid-template-columns: 1fr !important; }
+  .xx-hero-tile {
+    flex: 1 1 100% !important;
+    min-width: 100% !important;
+  }
+  .xx-showcase--v35 .xx-pcard { flex: 0 0 90% !important; }
+  .xx-footer__inner { grid-template-columns: 1fr !important; }
+  .xx-closing h2 { font-size: 32px !important; }
+  .xx-how-stats__heading { font-size: 32px !important; }
+}
+
+/* ════════════════════════════════════════════
+   WIP POPUP – "Content coming soon" modal
+   ════════════════════════════════════════════ */
+.xx-wip-overlay {
+  position: fixed; inset: 0; z-index: 10001;
+  background: rgba(17, 17, 22, 0.45);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 250ms ease;
+}
+.xx-wip-overlay.active { opacity: 1; pointer-events: auto; }
+
+.xx-wip-modal {
+  background: #FAFAF5;
+  border: 1px solid rgba(230, 226, 219, 0.6);
+  border-radius: 24px;
+  padding: 48px 44px 40px;
+  max-width: 420px; width: 90%;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(17, 17, 22, 0.25), 0 4px 12px rgba(17, 17, 22, 0.10);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 300ms cubic-bezier(.25, .1, .25, 1);
+  position: relative;
+}
+.xx-wip-overlay.active .xx-wip-modal { transform: translateY(0) scale(1); }
+
+.xx-wip-modal__icon {
+  width: 48px; height: 48px; margin: 0 auto 24px;
+  background: var(--lime-bg); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.xx-wip-modal__icon svg { display: block; }
+
+.xx-wip-modal__title {
+  font-family: var(--font-serif); font-weight: 500; font-size: 24px;
+  line-height: 1.2; letter-spacing: -0.3px; color: var(--fg1); margin: 0 0 10px;
+}
+.xx-wip-modal__body {
+  font-family: var(--font-sans); font-size: 14px; line-height: 1.6;
+  color: var(--fg2); margin: 0 0 32px;
+}
+.xx-wip-modal__close {
+  position: absolute; top: 16px; right: 16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border); background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--fg3); font-size: 16px; line-height: 1;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.xx-wip-modal__close:hover { background: var(--fg1); color: var(--cream); border-color: var(--fg1); }
+
+.xx-wip-modal__tag {
+  display: inline-block;
+  font: var(--t-mono-xs); letter-spacing: 1.2px; text-transform: uppercase;
+  background: var(--lime-bg); color: var(--lime-text);
+  padding: 4px 10px; border-radius: var(--radius-sm);
+}
+
+/* ── Mobile popup tweaks ── */
+@media (max-width: 768px) {
+  .xx-wip-overlay { align-items: flex-end; padding: 0; }
+  .xx-wip-modal {
+    max-width: none; width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding: 36px 28px 40px;
+    margin: 0;
+    transform: translateY(100%);
+    box-shadow: 0 -12px 48px rgba(17, 17, 22, 0.25);
+  }
+  .xx-wip-overlay.active .xx-wip-modal { transform: translateY(0); }
+  .xx-wip-modal__title { font-size: 22px; }
+  .xx-wip-modal__body { font-size: 14px; margin-bottom: 24px; }
+  .xx-wip-modal__close { top: 14px; right: 14px; width: 36px; height: 36px; font-size: 18px; }
+}
+/* Matter caption — cat at top, title+stat grouped at bottom */
+[data-showcase="evidence"] .xx-pcard__cap {
+  top: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: linear-gradient(to bottom, rgba(17,17,22,0.45) 0%, rgba(17,17,22,0) 25%, rgba(17,17,22,0) 55%, rgba(17,17,22,0.77) 100%) !important;
+}
+[data-showcase="evidence"] .xx-pcard__cat {
+  flex: 0 0 auto !important;
+}
+[data-showcase="evidence"] .xx-pcard__title {
+  margin-top: auto !important;
+}
+[data-showcase="evidence"] .xx-pcard__stat {
+  flex: 0 0 auto !important;
+}
+
+
+/* ── MOBILE v3: v13 hero (Kyiv | London split), logo scroll and moving line, tuned for phones ── */
+@media (max-width: 768px) {
+  /* nav: full-width transparent strip over the photo (v13), solid once past the hero; replaces the v2 pill */
+  .xx-nav { width: 100% !important; height: 64px !important; padding: 0 20px !important; margin: 0 !important; top: 0 !important; border-radius: 0 !important; }
+  .xx-nav__burger span { height: 1px !important; width: 18px !important; transition: background 300ms ease !important; }
+  .xx-nav__burger span:nth-child(2) { width: 3px !important; height: 3px !important; }
+  .xx-nav:not(.is-solid) .xx-nav__burger span:not(:nth-child(2)) { background: #fff !important; box-shadow: 0 0 8px rgba(0,0,0,0.25); }
+
+  /* hero */
+  .xx-hmin { margin-top: -64px; padding: 112px 20px 0; min-height: 100vh; min-height: 100svh; }
+  .xx-hsplit__line { top: 64px; }
+  .xx-hsplit__tag { top: 88px !important; bottom: auto !important; }
+  .xx-hsplit__tag--kyiv { left: 20px !important; }
+  .xx-hsplit__tag--london { right: 20px !important; }
+  .xx-hmin__content { padding: 24px 0; }
+  .xx-hmin__title { font-size: clamp(36px, 10.4vw, 54px) !important; line-height: 1.02 !important; }
+  .xx-hmin__lede { font-size: 15px; max-width: 330px !important; margin-top: 20px; }
+  .xx-hmin__ctas { display: flex !important; flex-direction: column; align-items: center; gap: 18px; margin-top: 28px !important; width: auto !important; }
+  .xx-hmin__ctas .xx-btn { padding: 12px 44px !important; font-size: 10px !important; }
+
+  /* "What brings you here?": two columns, wrapping allowed */
+  .xx-hmin__foot { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 0 22px; }
+  .xx-hmin__links { display: grid !important; grid-template-columns: 1fr 1fr; gap: 11px 16px; width: 100%; text-align: left; }
+  .xx-hmin__links-half { display: contents !important; }
+  .xx-hmin__link { white-space: normal; font-size: 10px; letter-spacing: 0.6px; line-height: 1.35; }
+
+  /* Kyiv: fixed portrait framing — Independence Monument centred in the left half at 50/50 (desktop shift/slide off) */
+  .xx-hsplit__kyiv img { transform: none !important; object-position: 42% 50% !important; }
+
+  /* "What brings you here?" removed from the phone hero (services stay in What We Do below) */
+  .xx-hmin__foot { display: none !important; }
+  /* hero ends ~108px above the fold so the "Recognised by" logo scroll is visible on the first screen */
+  .xx-hmin { padding-bottom: 32px; min-height: calc(100vh - 108px) !important; min-height: calc(100svh - 108px) !important; }
+
+  /* soft grey cloud behind the headline + lede so the white type reads over both photos */
+  .xx-hmin__content::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+    left: -14%; right: -14%; top: -4%; bottom: 22%;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(30,30,34,0.42) 0%, rgba(30,30,34,0.26) 45%, rgba(30,30,34,0) 100%);
+    filter: blur(14px); }
+
+  /* London: fixed framing like Kyiv — St Paul's centred in the right half at 50/50, the photo no longer slides when London opens */
+  .xx-hmin__media img { transform: none !important; object-position: 38.5% 50% !important; }
+
+  /* slide handle on the line (phones only): tells people the divider can be pushed */
+  .xx-hsplit__knob--touch { display: grid !important; top: auto !important; bottom: 22px !important; width: 40px; height: 40px; margin-left: -20px;
+    left: clamp(24px, var(--split), calc(100% - 24px)); cursor: ew-resize; touch-action: none; }
+  .xx-hsplit__knob--touch svg { display: block; }
+  .xx-hmin.is-dragging .xx-hsplit__knob--touch { border-color: var(--lime); transform: scale(1.08); }
+
+  /* logo scroll */
+  .xx-recog { padding: 20px 0 20px 20px; gap: 14px; }
+  .xx-recog__item { padding: 0 28px; }
+  .xx-recog__item img { max-height: 28px; }
+}
+
+.xx-hsplit__knob--touch { display: none; }
+/* founder emails: clickable mailto links, same look as before + lime underline on hover */
+.xx-closing__partner-mail { display: inline-block; color: var(--fg1) !important; text-decoration: none; font-weight: 400; border-bottom: 1px solid transparent; transition: border-color 200ms ease; }
+.xx-closing__partner-mail:hover, .xx-closing__partner-mail:active { text-decoration: none; border-bottom-color: var(--lime); }
+
+/* logo and menu button on one line */
+@media (max-width: 768px) { html .xx-nav { display: flex !important; align-items: center !important; } html .xx-nav__brand, html .xx-nav__right { align-items: center !important; height: auto !important; } }
+@media (max-width: 768px) {
+  html .xx-nav__burger { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
+  /* headline in the middle of the photo, below the Kyiv / London names, as in the approved phone version */
+  html .xx-hmin { justify-content: center !important; }
+  html .xx-hmin__content { margin-top: auto !important; margin-bottom: auto !important; padding: 24px 0 !important; }
+}
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1244,6 +2320,7 @@ body { background: var(--cream) !important; }
  ]
 }
 </script>
+<style>@media (max-width: 920px) { .xx-nav__right .xx-lang { display: inline-block !important; margin-right: 14px; } }</style>
 </head>
 <body>
 
@@ -1251,86 +2328,164 @@ body { background: var(--cream) !important; }
 
   <!-- ──── NAV ──── -->
   <header class="xx-nav">
-    <div class="xx-nav__brand">
+    <a class="xx-nav__brand" href="/" aria-label="X-ON-X home" style="color:inherit;text-decoration:none">
       <svg width="22" height="22" viewBox="0 0 160 160" fill="none" aria-hidden="true">
         <line x1="44" y1="44" x2="116" y2="116" stroke="#111" stroke-width="3" stroke-linecap="round"/>
         <line x1="116" y1="44" x2="44" y2="116" stroke="#111" stroke-width="3" stroke-linecap="round"/>
         <circle cx="80" cy="80" r="6" fill="#C9FF33"/>
       </svg>
       <span class="xx-nav__wordmark">X-ON-X</span>
-    </div>
+    </a>
     <nav class="xx-nav__links">
-      <a class="xx-nav__link" href="#what-we-do">What We Do</a>
-      <a class="xx-nav__link" href="#">Fashion</a>
-      <a class="xx-nav__link" href="#">Investments</a>
-      <a class="xx-nav__link" href="#">Miltech</a>
+      <a class="xx-nav__link" href="/#what-we-do">What We Do</a>
+      <a class="xx-nav__link" href="/industries/fashion/">Fashion</a>
+      <a class="xx-nav__link" href="/industries/investments/">Investments</a>
+      <a class="xx-nav__link" href="/industries/miltech/">Miltech</a>
       <a class="xx-nav__link" href="#">Insights</a>
-      <a class="xx-nav__link" href="#">About</a>
-      <a class="xx-nav__link" href="#">Contacts</a>
+      <a class="xx-nav__link" href="/about/">About</a>
+      <a class="xx-nav__link" href="/contacts/">Contacts</a>
     </nav>
     <div class="xx-nav__right">
       <span class="xx-lang"><strong>EN</strong> &middot; UA</span>
-      <a class="xx-btn xx-btn--primary xx-btn--sm" href="https://t.me/yourxsolution" target="_blank" rel="noopener noreferrer">Come on in &rarr;</a>
+      <a class="xx-btn xx-btn--primary xx-btn--sm" href="/contacts/">Contact us &rarr;</a>
+      <button class="xx-nav__burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </header>
+  <div class="xx-nav__mobile-menu">
+    <button class="xx-nav__mobile-close" type="button" aria-label="Close">&times;</button>
+    <a href="/#what-we-do">What We Do</a><a href="/industries/fashion/">Fashion</a><a href="/industries/investments/">Investments</a><a href="/industries/miltech/">Miltech</a><a href="#">Insights</a><a href="/about/">About</a><a href="/contacts/">Contacts</a>
+    <a class="xx-btn xx-btn--primary xx-nav__mobile-cta" href="/contacts/">Contact us &rarr;</a>
+  </div><!-- /proto-mobile-menu -->
 
   <!-- ──── HERO ──── -->
-  <section class="xx-hero">
-    <div class="xx-hero__inner xx-hero__inner--split">
-      <div class="xx-hero__left">
-        <div class="xx-hero__logo">
-          <svg viewBox="0 0 160 160" width="56" height="56" fill="none" aria-hidden="true">
-            <line x1="44" y1="44" x2="116" y2="116" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-            <line x1="116" y1="44" x2="44" y2="116" stroke="#111" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="80" cy="80" r="6" fill="#C9FF33"/>
-          </svg>
-          <span class="xx-hero__logo-word">X-ON-X</span>
-        </div>
-        <div class="xx-hero__eyebrow">
-          <span class="dot">&bull;</span>
-          <span>Cross-border project, legal &amp; tax</span>
-        </div>
-        <h1>Beyond Borders.<br><em>Beyond Advisory.</em></h1>
-        <div class="xx-hero__leftlede">
-          <p class="xx-hero__lede">
-            We take charge of your cross-border complexity.
-          </p>
-        </div>
-        <div class="xx-cta-dock xx-cta-dock--home">
-          <a class="xx-btn xx-btn--primary" href="https://t.me/yourxsolution" target="_blank" rel="noopener noreferrer">Come on in &rarr;</a>
-          <a class="xx-btn xx-btn--ghost" href="#what-we-do">What we do</a>
-        </div>
-      </div>
-      <aside class="xx-hero__right">
-        <div class="xx-hero__monoblock">
-          <div class="xx-hero__rule"></div>
-          <p class="xx-hero__mono">
-            Integrated project, legal, and tax.
-          </p>
-          <div class="xx-hero__rule"></div>
-          <p class="xx-hero__mono">
-            Strategic advisory &ndash; for founders, investors, and families.
-          </p>
-        </div>
-        <div class="xx-hero__chips">
-          <span>London &middot; Kyiv &middot; Warsaw</span>
-          <span>Operating globally</span>
-        </div>
-      </aside>
+  <section class="xx-hmin" id="hero">
+    <!-- HERO MEDIA – static image for now.
+         To switch to video: replace the <img> below with
+         <video autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg">
+           <source src="hero.webm" type="video/webm">
+           <source src="hero.mp4" type="video/mp4">
+         </video>
+         Overlay, layout and text need no changes. -->
+    <!-- London photo (c) St Paul's Cathedral: NOT LICENSED, licence request pending. Do not publish. -->
+    <div class="xx-hmin__media" aria-hidden="true">
+      <img src="/img/p/24-s.webp" alt="">
     </div>
-    <!-- Hero dock -->
-    <div class="xx-hero-dock">
-      <div class="xx-hero-dock__label"><span class="dot">&bull;</span> What brings you here?</div>
-      <div class="xx-hero-dock__rail">
-        <a class="xx-hero-tile" href="#what-we-do"><span class="xx-hero-tile__num">B/01</span><span class="xx-hero-tile__name">Entering a New Market</span></a>
-        <a class="xx-hero-tile" href="#what-we-do"><span class="xx-hero-tile__num">B/02</span><span class="xx-hero-tile__name">Fundraising</span></a>
-        <a class="xx-hero-tile" href="#what-we-do"><span class="xx-hero-tile__num">B/03</span><span class="xx-hero-tile__name">Buying or Selling Assets</span></a>
-        <a class="xx-hero-tile" href="#what-we-do"><span class="xx-hero-tile__num">B/04</span><span class="xx-hero-tile__name">Forming Partnerships</span></a>
-        <a class="xx-hero-tile" href="#what-we-do"><span class="xx-hero-tile__num">I/01</span><span class="xx-hero-tile__name">Business Ownership</span></a>
-        <a class="xx-hero-tile" href="#what-we-do"><span class="xx-hero-tile__num">I/02</span><span class="xx-hero-tile__name">Relocation</span></a>
-        <a class="xx-hero-tile" href="#what-we-do"><span class="xx-hero-tile__num">I/03</span><span class="xx-hero-tile__name">Investment Portfolio</span></a>
-        <a class="xx-hero-tile" href="#what-we-do"><span class="xx-hero-tile__num">I/04</span><span class="xx-hero-tile__name">Succession</span></a>
+    <!-- Kyiv layer sits on top of London, clipped to the left of the divider -->
+    <div class="xx-hsplit__kyiv" aria-hidden="true">
+      <img src="/img/p/25-s.webp" alt="">
+    </div>
+    <div class="xx-hmin__shade" aria-hidden="true"></div>
+    <div class="xx-hsplit__line" aria-hidden="true"></div>
+    <div class="xx-hsplit__knob xx-hsplit__knob--touch" aria-hidden="true"><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 1 1 5l4 4M13 1l4 4-4 4"/></svg></div>
+    <span class="xx-hsplit__tag xx-hsplit__tag--kyiv">Kyiv</span>
+    <span class="xx-hsplit__tag xx-hsplit__tag--london">London</span>
+
+    <div class="xx-hmin__content">
+      <h1 class="xx-hmin__title">We take charge of your<br><em>cross-border complexity.</em></h1>
+      <p class="xx-hmin__lede">X-ON-X is a legal and tax firm helping founders scale to new markets.</p>
+      <div class="xx-hmin__ctas">
+        <a class="xx-btn xx-btn--primary xx-btn--sm" href="/contacts/">Contact us &rarr;</a>
+        <a class="xx-hmin__textlink" href="#what-we-do">What we do</a>
       </div>
+    </div>
+
+    <div class="xx-hmin__foot">
+      <div class="xx-hmin__foot-label">What brings you here?</div>
+      <nav class="xx-hmin__links" aria-label="What brings you here">
+        <div class="xx-hmin__links-half xx-hmin__links-half--l">
+          <a class="xx-hmin__link" href="#what-we-do">Entering a New Market</a>
+          <a class="xx-hmin__link" href="#what-we-do">Fundraising</a>
+          <a class="xx-hmin__link" href="#what-we-do">Buying or Selling Assets</a>
+          <a class="xx-hmin__link" href="#what-we-do">Forming Partnerships</a>
+        </div>
+        <div class="xx-hmin__links-half xx-hmin__links-half--r">
+          <a class="xx-hmin__link" href="#what-we-do">Business Ownership</a>
+          <a class="xx-hmin__link" href="#what-we-do">Relocation</a>
+          <a class="xx-hmin__link" href="#what-we-do">Investment Portfolio</a>
+          <a class="xx-hmin__link" href="#what-we-do">Succession</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ──── RECOGNITIONS (horizontal scroll) ──── -->
+  <section class="xx-recog" aria-label="Recognitions">
+    <div class="xx-recog__label">Recognised by</div>
+    <div class="xx-recog__viewport">
+      <ul class="xx-recog__track">
+        <li class="xx-recog__item">
+          <img src="/img/p/21-the-legal-500-s.webp" alt="The Legal 500" style="height:24px">
+        </li>
+        <li class="xx-recog__item">
+          <img src="/img/p/22-itr-s.webp" alt="ITR" style="height:36px">
+        </li>
+        <li class="xx-recog__item">
+          <img src="/img/p/23-forbes-ukraine-s.webp" alt="Forbes Ukraine" style="height:26px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/21-the-legal-500-s.webp" alt="" style="height:24px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/22-itr-s.webp" alt="" style="height:36px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/23-forbes-ukraine-s.webp" alt="" style="height:26px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/21-the-legal-500-s.webp" alt="" style="height:24px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/22-itr-s.webp" alt="" style="height:36px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/23-forbes-ukraine-s.webp" alt="" style="height:26px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/21-the-legal-500-s.webp" alt="" style="height:24px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/22-itr-s.webp" alt="" style="height:36px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/23-forbes-ukraine-s.webp" alt="" style="height:26px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/21-the-legal-500-s.webp" alt="" style="height:24px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/22-itr-s.webp" alt="" style="height:36px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/23-forbes-ukraine-s.webp" alt="" style="height:26px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/21-the-legal-500-s.webp" alt="" style="height:24px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/22-itr-s.webp" alt="" style="height:36px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/23-forbes-ukraine-s.webp" alt="" style="height:26px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/21-the-legal-500-s.webp" alt="" style="height:24px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/22-itr-s.webp" alt="" style="height:36px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/23-forbes-ukraine-s.webp" alt="" style="height:26px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/21-the-legal-500-s.webp" alt="" style="height:24px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/22-itr-s.webp" alt="" style="height:36px">
+        </li>
+        <li class="xx-recog__item" aria-hidden="true">
+          <img src="/img/p/23-forbes-ukraine-s.webp" alt="" style="height:26px">
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -1351,7 +2506,7 @@ body { background: var(--cream) !important; }
     </div>
     <div class="xx-showcase__track">
       <a class="xx-pcard" href="#">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1486406146926-c627a92ad1ab.webp" alt="City skyline with modern glass buildings">
+        <div class="xx-pcard__media"><img src="/img/p/0-city-skyline-with-modern-glass-buildings-s.webp" alt="City skyline with modern glass buildings">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Investment</span>
             <h3 class="xx-pcard__title">Is SAFE safe? How to structure early-stage investments</h3>
@@ -1359,7 +2514,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1761403757058-e3c95b662a89.webp" alt="Modern museum interior with spiraling ramps and central atrium">
+        <div class="xx-pcard__media"><img src="/img/p/1-modern-museum-interior-with-spiraling-ra-s.webp" alt="Modern museum interior with spiraling ramps and central atrium">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">IP</span>
             <h3 class="xx-pcard__title">Your core asset may decrease the value of your business. Common IP loopholes</h3>
@@ -1367,7 +2522,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1745015446589-7ee6f702d8c1.webp" alt="Glass facade of a modern office building with reflective blue panels">
+        <div class="xx-pcard__media"><img src="/img/p/2-glass-facade-of-a-modern-office-building-s.webp" alt="Glass facade of a modern office building with reflective blue panels">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Due Diligence</span>
             <h3 class="xx-pcard__title">What to check when you buy a company. Due diligence traps</h3>
@@ -1375,7 +2530,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1758448500766-fdbb9f0925bc.webp" alt="Modern glass facade with illuminated luxury storefronts at dusk">
+        <div class="xx-pcard__media"><img src="/img/p/3-modern-glass-facade-with-illuminated-lux-s.webp" alt="Modern glass facade with illuminated luxury storefronts at dusk">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Market Entry</span>
             <h3 class="xx-pcard__title">New market &ndash; new rules. Industry-specific, starting with fashion</h3>
@@ -1383,7 +2538,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1774276982082-629a21fc321e.webp" alt="Modern building facade with geometric patterns and blue windows">
+        <div class="xx-pcard__media"><img src="/img/p/4-modern-building-facade-with-geometric-pa-s.webp" alt="Modern building facade with geometric patterns and blue windows">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Structuring</span>
             <h3 class="xx-pcard__title">Your company, foreign rules. What Ukrainian founders miss when they set up abroad</h3>
@@ -1391,7 +2546,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1494412574643-ff11b0a5c1c3.webp" alt="Grey intermodal shipping containers stacked on industrial dock">
+        <div class="xx-pcard__media"><img src="/img/p/5-grey-intermodal-shipping-containers-stac-s.webp" alt="Grey intermodal shipping containers stacked on industrial dock">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Supply Chain</span>
             <h3 class="xx-pcard__title">Six figures on logistics, zero on structure. Supply chain mistakes that kill fashion margins</h3>
@@ -1399,7 +2554,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1505671498309-37a8cef60f05.webp" alt="Metal walkway bridges connecting two buildings at night">
+        <div class="xx-pcard__media"><img src="/img/p/6-metal-walkway-bridges-connecting-two-bui-s.webp" alt="Metal walkway bridges connecting two buildings at night">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Term Sheets</span>
             <h3 class="xx-pcard__title">Business prenup: what do you need the term sheet for</h3>
@@ -1407,7 +2562,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1762801156780-dec274643407.webp" alt="Modern airport terminal with illuminated geometric ceiling design">
+        <div class="xx-pcard__media"><img src="/img/p/7-modern-airport-terminal-with-illuminated-s.webp" alt="Modern airport terminal with illuminated geometric ceiling design">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Tax Residency</span>
             <h3 class="xx-pcard__title">New passport, old tax bill. Why a second residency doesn&rsquo;t cancel the first</h3>
@@ -1562,7 +2717,7 @@ body { background: var(--cream) !important; }
           <div class="xx-how-stat">
             <div class="xx-how-stat__number">Senior</div>
             <div class="xx-how-stat__desc">throughout</div>
-            <p class="xx-how-stat__detail">The people you meet do the work. No handoff to juniors. The advisor at the table is the drafter, is the tax consultant.</p>
+            <p class="xx-how-stat__detail">A senior lawyer is your contact from the first call to the last, and always in reach. They stand between you and the problem &ndash; and close it before it lands on your desk.</p>
           </div>
           <div class="xx-how-stat">
             <div class="xx-how-stat__number">We take charge</div>
@@ -1591,7 +2746,7 @@ body { background: var(--cream) !important; }
     </div>
     <div class="xx-showcase__track">
       <a class="xx-pcard" href="#" data-matter="bettter">
-        <div class="xx-pcard__media"><img src="img/bettter.webp" alt="BETTTER">
+        <div class="xx-pcard__media"><img src="/img/p/8-bettter-s.webp" alt="BETTTER">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Fashion &amp; Luxury</span>
             <h3 class="xx-pcard__title">Structuring international expansion for the first Ukrainian upcycling brand</h3>
@@ -1600,7 +2755,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#" data-matter="uhnwi">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1527542146552-9e862c46e596.webp" alt="City skyline at dusk">
+        <div class="xx-pcard__media"><img src="/img/p/9-city-skyline-at-dusk-s.webp" alt="City skyline at dusk">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Investment Management</span>
             <h3 class="xx-pcard__title">Business restructuring and asset transfer for Ukrainian high-net worth individual</h3>
@@ -1609,7 +2764,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#" data-matter="bazhane">
-        <div class="xx-pcard__media"><img src="img/bazhane.webp" alt="Bazhane">
+        <div class="xx-pcard__media"><img src="/img/p/10-bazhane-s.webp" alt="Bazhane">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Fashion &amp; Luxury</span>
             <h3 class="xx-pcard__title">Structuring EU market entry for one of Ukraine&rsquo;s most iconic fashion brands</h3>
@@ -1618,7 +2773,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#" data-matter="mako">
-        <div class="xx-pcard__media"><img src="img/mako.webp" alt="ma-ko">
+        <div class="xx-pcard__media"><img src="/img/p/11-ma-ko-s.webp" alt="ma-ko">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Tech &amp; IT</span>
             <h3 class="xx-pcard__title">New corporate and operational structure for Ukrainian IT company</h3>
@@ -1627,7 +2782,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#" data-matter="defencetech">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1519073406328-010cb93b58a3.webp" alt="Defence technology">
+        <div class="xx-pcard__media"><img src="/img/p/12-defence-technology-s.webp" alt="Defence technology">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Defence &amp; Miltech</span>
             <h3 class="xx-pcard__title">Business restructuring for Ukrainian miltech company</h3>
@@ -1636,7 +2791,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#" data-matter="poynto">
-        <div class="xx-pcard__media"><img src="img/poynto.webp" alt="Poynto">
+        <div class="xx-pcard__media"><img src="/img/p/13-poynto-s.webp" alt="Poynto">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Real Estate</span>
             <h3 class="xx-pcard__title">Corporate structure and tax architecture for innovative hotel concept</h3>
@@ -1645,7 +2800,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#" data-matter="atschool">
-        <div class="xx-pcard__media"><img src="img/atschool.webp" alt="atschool">
+        <div class="xx-pcard__media"><img src="/img/p/14-atschool-s.webp" alt="atschool">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">EdTech</span>
             <h3 class="xx-pcard__title">Structuring for UK market launch for Ukrainian distance educational institution</h3>
@@ -1654,7 +2809,7 @@ body { background: var(--cream) !important; }
         </div>
       </a>
       <a class="xx-pcard" href="#" data-matter="vc">
-        <div class="xx-pcard__media"><img src="img/stock/photo-1767628711891-3e948c13b478.webp" alt="Abstract geometric facade">
+        <div class="xx-pcard__media"><img src="/img/p/15-abstract-geometric-facade-s.webp" alt="Abstract geometric facade">
           <div class="xx-pcard__cap">
             <span class="xx-pcard__cat">Tech &amp; SaaS</span>
             <h3 class="xx-pcard__title">Private portfolio restructuring prior to change of tax regime for Ukrainian tech entrepreneur</h3>
@@ -1681,7 +2836,7 @@ body { background: var(--cream) !important; }
           No sales pitch. No junior intake.
         </p>
         <div class="xx-cta-dock">
-          <a class="xx-btn xx-btn--primary" href="https://t.me/yourxsolution" target="_blank" rel="noopener noreferrer">Come on in &rarr;</a>
+          <a class="xx-btn xx-btn--primary" href="https://t.me/yourxsolution" target="_blank" rel="noopener noreferrer">Contact us &rarr;</a>
         </div>
       </div>
       <div class="xx-closing__side">
@@ -1689,12 +2844,12 @@ body { background: var(--cream) !important; }
         <div style="margin-bottom: 32px;">
           <div class="xx-closing__partner-name">Oleg Kotliar</div>
           <div class="xx-closing__partner-role">Corporate Structuring &amp; M&amp;A</div>
-          <div class="xx-closing__partner-mail"><a href="mailto:ok@x-on-x.com">ok@x-on-x.com</a></div>
+          <div class="xx-closing__partner-mail">ok@x-on-x.com</div>
         </div>
         <div>
           <div class="xx-closing__partner-name">Viktoriia Kotliar</div>
           <div class="xx-closing__partner-role">International Tax &amp; Trade</div>
-          <div class="xx-closing__partner-mail"><a href="mailto:vk@x-on-x.com">vk@x-on-x.com</a></div>
+          <div class="xx-closing__partner-mail">vk@x-on-x.com</div>
         </div>
       </div>
     </div>
@@ -1719,7 +2874,7 @@ body { background: var(--cream) !important; }
           </div>
         </div>
         <div class="xx-cta-dock">
-          <a class="xx-btn xx-btn--primary xx-btn--sm" href="https://t.me/yourxsolution" target="_blank" rel="noopener noreferrer">Come on in &rarr;</a>
+          <a class="xx-btn xx-btn--primary xx-btn--sm" href="/contacts/">Contact us &rarr;</a>
         </div>
       </div>
       <div class="xx-footer__col">
@@ -1728,18 +2883,18 @@ body { background: var(--cream) !important; }
         <a href="/services/fundraising/">Fundraising</a>
         <a href="/services/buying-selling-assets/">Buying or Selling Assets</a>
         <a href="/services/forming-partnerships/">Forming Partnerships</a>
-        <a href="/services/business-ownership/">Business Interests</a>
+        <a href="/services/business-ownership/">Business Ownership</a>
         <a href="/services/relocation/">Relocation</a>
-        <a href="/services/investment-portfolio/">Private Portfolio</a>
+        <a href="/services/investment-portfolio/">Investment Portfolio</a>
         <a href="/services/succession/">Succession</a>
       </div>
       <div class="xx-footer__col">
         <div class="xx-footer__col-title">Firm</div>
-        <a href="#">About</a>
-        <a href="#">Fashion</a>
-        <a href="#">Investments</a>
-        <a href="#">Miltech</a>
-        <a href="#">Contacts</a>
+        <a href="/about/">About</a>
+        <a href="/industries/fashion/">Fashion</a>
+        <a href="/industries/investments/">Investments</a>
+        <a href="/industries/miltech/">Miltech</a>
+        <a href="/contacts/">Contacts</a>
       </div>
       <div class="xx-footer__col">
         <div class="xx-footer__col-title">Legal</div>
@@ -1755,6 +2910,8 @@ body { background: var(--cream) !important; }
 
 </div><!-- /.xx-page -->
 
+<!-- ── POPUP BACKDROP ── -->
+<div class="popup-backdrop" id="backdrop"></div>
 <script>
 // ── Showcase Carousel (accordion tabs + auto-cycle) ──
 function initShowcase(name, interval) {
@@ -1788,7 +2945,91 @@ document.addEventListener('DOMContentLoaded', function() {
   initShowcase('evidence', 5000);
 });
 
-// ── WIP Popup (self-contained) ──
+
+// ── Popup system ──
+function openPopup(id) {
+  closePopup();
+  var popup = document.getElementById('popup-' + id);
+  if (!popup) return;
+  popup.classList.add('active');
+  document.getElementById('backdrop').classList.add('active');
+  document.getElementById('homePage').classList.add('dimmed');
+  popup.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closePopup() {
+  document.querySelectorAll('.popup').forEach(function(p) {
+    p.classList.remove('active');
+    p.style.transform = '';
+    p.style.transition = '';
+  });
+  document.getElementById('backdrop').classList.remove('active');
+  document.getElementById('homePage').classList.remove('dimmed');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closePopup(); });
+
+// Swipe-to-close for mobile bottom sheet
+(function() {
+  var startY = 0, currentY = 0, isDragging = false, activePopup = null;
+  function isMobile() { return window.innerWidth <= 920; }
+  document.querySelectorAll('.popup').forEach(function(popup) {
+    popup.addEventListener('touchstart', function(e) {
+      if (!isMobile()) return;
+      var touch = e.touches[0];
+      var target = e.target;
+      var isDragHandle = target.closest('.popup__drag-handle');
+      var isScrolledToTop = popup.scrollTop <= 5;
+      if (isDragHandle || (isScrolledToTop && touch.clientY < 120)) {
+        startY = touch.clientY;
+        currentY = startY;
+        isDragging = true;
+        activePopup = popup;
+        popup.style.transition = 'none';
+      }
+    }, { passive: true });
+    popup.addEventListener('touchmove', function(e) {
+      if (!isDragging || !activePopup) return;
+      currentY = e.touches[0].clientY;
+      var deltaY = currentY - startY;
+      if (deltaY > 0) {
+        activePopup.style.transform = 'translateY(' + deltaY + 'px)';
+        var progress = Math.min(deltaY / 300, 1);
+        document.getElementById('backdrop').style.opacity = 1 - progress * 0.6;
+      }
+    }, { passive: true });
+    popup.addEventListener('touchend', function(e) {
+      if (!isDragging || !activePopup) return;
+      var deltaY = currentY - startY;
+      isDragging = false;
+      if (deltaY > 120) {
+        activePopup.style.transition = 'transform 300ms cubic-bezier(.32,.72,.24,1)';
+        activePopup.style.transform = 'translateY(100%)';
+        document.getElementById('backdrop').style.transition = 'opacity 300ms ease';
+        document.getElementById('backdrop').style.opacity = '0';
+        setTimeout(function() {
+          closePopup();
+          document.getElementById('backdrop').style.transition = '';
+          document.getElementById('backdrop').style.opacity = '';
+        }, 310);
+      } else {
+        activePopup.style.transition = 'transform 300ms cubic-bezier(.32,.72,.24,1)';
+        activePopup.style.transform = 'translateY(0)';
+        document.getElementById('backdrop').style.transition = 'opacity 200ms ease';
+        document.getElementById('backdrop').style.opacity = '';
+        setTimeout(function() {
+          if (activePopup) {
+            activePopup.style.transition = '';
+            activePopup.style.transform = '';
+          }
+        }, 310);
+      }
+      activePopup = null;
+    }, { passive: true });
+  });
+})();
+
+// ── WIP Popup (self-contained, skips Bazhane card) ──
 document.addEventListener('DOMContentLoaded', function() {
   var overlay = document.createElement('div');
   overlay.className = 'xx-wip-overlay';
@@ -1813,8 +3054,8 @@ document.addEventListener('DOMContentLoaded', function() {
   var closeBtn   = overlay.querySelector('.xx-wip-modal__close');
 
   var messages = [
-    { title: 'Content coming soon',    body: 'This page is being crafted. We’ll have it ready shortly.' },
-    { title: 'We’re working on it', body: 'Check back soon — this section is in progress.' }
+    { title: 'Content coming soon',    body: 'This page is being crafted. We will have it ready shortly.' },
+    { title: 'We are working on it', body: 'Check back soon \u2013 this section is in progress.' }
   ];
 
   function openWip() {
@@ -1839,13 +3080,35 @@ document.addEventListener('DOMContentLoaded', function() {
     if (e.key === 'Escape') closeWip();
   });
 
-  // Capture-phase click interception for WIP links and buttons
+  // Wire evidence cards with real popups
+  var defined = ['bazhane', 'vc', 'bettter', 'poynto', 'mako', 'uhnwi', 'atschool', 'defencetech'];
+  var evidenceTrack = document.querySelector('[data-showcase="evidence"] .xx-showcase__track');
+  if (evidenceTrack) {
+    evidenceTrack.querySelectorAll('.xx-pcard').forEach(function(card) {
+      var matter = card.getAttribute('data-matter');
+      if (defined.indexOf(matter) !== -1) {
+        card.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openPopup(matter);
+        });
+      }
+    });
+  }
+
+  // Capture-phase click interception for WIP links and buttons (skip popups and Bazhane)
   document.addEventListener('click', function(e) {
     if (e.target.closest('.xx-wip-overlay')) return;
+    if (e.target.closest('.popup')) return;
+    if (e.target.closest('.popup-backdrop')) return;
     if (e.target.closest('.xx-showcase__tab')) return;
+
+    var pcard = e.target.closest('.xx-pcard');
+    if (pcard && defined.indexOf(pcard.getAttribute('data-matter')) !== -1) return;
 
     var link = e.target.closest('a');
     if (link && link.getAttribute('href') === '#') {
+      if (link.closest('.popup')) return;
       e.preventDefault();
       e.stopPropagation();
       openWip();
@@ -1854,13 +3117,348 @@ document.addEventListener('DOMContentLoaded', function() {
 
     var btn = e.target.closest('button.xx-btn');
     if (btn) {
+      if (btn.closest('.popup')) return;
       e.preventDefault();
       e.stopPropagation();
       openWip();
       return;
     }
   }, true);
-});</script>
+});
+</script>
 
+
+<!-- cookie consent -->
+<style>
+.xx-cookie{position:fixed;bottom:0;left:0;right:0;z-index:9999;transform:translateY(100%);transition:transform 400ms cubic-bezier(.25,.1,.25,1)}
+.xx-cookie.visible{transform:translateY(0)}
+.xx-cookie__inner{max-width:680px;margin:0 auto 24px;padding:28px 32px;background:rgba(40,42,48,0.92);color:rgba(255,255,255,0.85);border-radius:16px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 -8px 40px rgba(0,0,0,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-family:var(--font-sans);font-size:13px;line-height:1.6}
+.xx-cookie__title{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.xx-cookie__text{margin-bottom:20px;color:rgba(255,255,255,0.6)}
+.xx-cookie__text a{color:var(--lime);text-decoration:underline;text-underline-offset:2px}
+.xx-cookie__buttons{display:flex;gap:10px;flex-wrap:wrap}
+.xx-cookie__btn{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;padding:10px 20px;border-radius:999px;border:1px solid;cursor:pointer;transition:all 200ms ease;white-space:nowrap;background:transparent}
+.xx-cookie__btn--accept{background:var(--lime);color:var(--graphite);border-color:var(--lime)}
+.xx-cookie__btn--accept:hover{background:#B8EE22;border-color:#B8EE22}
+.xx-cookie__btn--reject{color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2)}
+.xx-cookie__btn--reject:hover{background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.35)}
+.xx-cookie__btn--settings{color:rgba(255,255,255,0.5);border-color:transparent;padding:10px 12px}
+.xx-cookie__btn--settings:hover{color:rgba(255,255,255,0.8)}
+.xx-cookie__panel{display:none;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1)}
+.xx-cookie__panel.open{display:block}
+.xx-cookie__category{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.xx-cookie__cat-info{flex:1}
+.xx-cookie__cat-name{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.85);margin-bottom:2px}
+.xx-cookie__cat-desc{font-size:12px;color:rgba(255,255,255,0.4)}
+.xx-cookie__toggle{position:relative;width:36px;height:20px;flex-shrink:0;margin-left:16px}
+.xx-cookie__toggle input{opacity:0;width:0;height:0}
+.xx-cookie__toggle-track{position:absolute;inset:0;background:rgba(255,255,255,0.15);border-radius:10px;cursor:pointer;transition:background 200ms ease}
+.xx-cookie__toggle-track::after{content:'';position:absolute;width:16px;height:16px;left:2px;top:2px;background:rgba(255,255,255,0.6);border-radius:50%;transition:transform 200ms ease,background 200ms ease}
+.xx-cookie__toggle input:checked+.xx-cookie__toggle-track{background:var(--lime)}
+.xx-cookie__toggle input:checked+.xx-cookie__toggle-track::after{transform:translateX(16px);background:var(--graphite)}
+.xx-cookie__toggle input:disabled+.xx-cookie__toggle-track{opacity:0.5;cursor:default}
+.xx-cookie-reopen{position:fixed;bottom:24px;left:24px;z-index:9998;width:36px;height:36px;border-radius:50%;background:var(--graphite);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 16px rgba(0,0,0,0.2);cursor:pointer;display:none;align-items:center;justify-content:center;transition:all 200ms ease}
+.xx-cookie-reopen:hover{background:#2a2a32;border-color:rgba(255,255,255,0.2);transform:scale(1.08)}
+.xx-cookie-reopen.visible{display:flex}
+.xx-cookie-reopen svg{display:block}
+@media(max-width:768px){.xx-cookie__inner{margin:0;border-radius:16px 16px 0 0;padding:24px 20px;max-width:none}.xx-cookie__buttons{flex-direction:column}.xx-cookie__btn{text-align:center;justify-content:center}.xx-cookie-reopen{bottom:16px;left:16px;width:32px;height:32px}}
+.xx-cookie__inner{position:relative}.xx-cookie__close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);background:transparent;color:rgba(255,255,255,0.6);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 200ms ease}.xx-cookie__close:hover{background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.35)}.xx-cookie__title{padding-right:36px}
+</style>
+<div class="xx-cookie" id="xxCookie"><div class="xx-cookie__inner">
+<button class="xx-cookie__close" onclick="xxCookieClose()" aria-label="Close cookie banner">&times;</button>
+<div class="xx-cookie__title">Cookie preferences</div>
+<div class="xx-cookie__text">We use cookies to ensure the site works properly and to understand how you interact with it. You can accept all, reject non-essential, or customise your choices. You can change your preferences at any time. <a href="#">Privacy Policy</a></div>
+<div class="xx-cookie__buttons">
+<button class="xx-cookie__btn xx-cookie__btn--accept" onclick="xxCookieSave('all')">Accept all</button>
+<button class="xx-cookie__btn xx-cookie__btn--reject" onclick="xxCookieSave('essential')">Reject all</button>
+<button class="xx-cookie__btn xx-cookie__btn--settings" onclick="xxCookieToggle()">Customise</button>
+</div>
+<div class="xx-cookie__panel" id="xxCookiePanel">
+<div class="xx-cookie__category"><div class="xx-cookie__cat-info"><div class="xx-cookie__cat-name">Essential</div><div class="xx-cookie__cat-desc">Required for the site to function. Always on.</div></div><label class="xx-cookie__toggle"><input type="checkbox" checked disabled><span class="xx-cookie__toggle-track"></span></label></div>
+<div class="xx-cookie__category"><div class="xx-cookie__cat-info"><div class="xx-cookie__cat-name">Analytics</div><div class="xx-cookie__cat-desc">Help us understand how visitors use the site.</div></div><label class="xx-cookie__toggle"><input type="checkbox" id="xxCookieAnalytics"><span class="xx-cookie__toggle-track"></span></label></div>
+<div class="xx-cookie__category"><div class="xx-cookie__cat-info"><div class="xx-cookie__cat-name">Marketing</div><div class="xx-cookie__cat-desc">Used to deliver relevant content and measure campaign performance.</div></div><label class="xx-cookie__toggle"><input type="checkbox" id="xxCookieMarketing"><span class="xx-cookie__toggle-track"></span></label></div>
+<div style="margin-top:16px"><button class="xx-cookie__btn xx-cookie__btn--accept" onclick="xxCookieSave('custom')">Save preferences</button></div>
+</div></div></div>
+<button class="xx-cookie-reopen" id="xxCookieReopen" onclick="xxCookieReopen()" aria-label="Cookie preferences"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="1"/><circle cx="5" cy="6" r="1" fill="rgba(255,255,255,0.5)"/><circle cx="10" cy="5" r="0.8" fill="rgba(255,255,255,0.4)"/><circle cx="7" cy="10" r="1.2" fill="rgba(255,255,255,0.5)"/><circle cx="11" cy="9" r="0.6" fill="rgba(255,255,255,0.3)"/></svg></button>
+<script>
+(function(){var K='xx_cookie_consent',b=document.getElementById('xxCookie'),r=document.getElementById('xxCookieReopen'),p=document.getElementById('xxCookiePanel'),mem=null;
+function g(){try{var v=localStorage.getItem(K);if(v)return JSON.parse(v)}catch(e){}return mem}
+function put(c){mem=c;try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
+function s(){b.classList.add('visible');r.classList.remove('visible')}
+function hi(){b.classList.remove('visible');p.classList.remove('open');r.classList.add('visible')}
+window.xxCookieSave=function(m){var c={essential:true,analytics:false,marketing:false,ts:Date.now()};if(m==='all'){c.analytics=true;c.marketing=true}else if(m==='custom'){c.analytics=!!document.getElementById('xxCookieAnalytics').checked;c.marketing=!!document.getElementById('xxCookieMarketing').checked}put(c);hi()};
+window.xxCookieClose=hi;
+window.xxCookieToggle=function(){p.classList.toggle('open')};
+window.xxCookieReopen=function(){var c=g();if(c){document.getElementById('xxCookieAnalytics').checked=c.analytics;document.getElementById('xxCookieMarketing').checked=c.marketing}s()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('visible'))hi()});
+if(!g()){setTimeout(s,800)}else{r.classList.add('visible')}})();
+</script>
+
+
+<script id="hero-v3-nav-js">
+(function () {
+  var nav = document.querySelector('.xx-nav');
+  var hero = document.getElementById('hero');
+  if (!nav || !hero) return;
+  function update() {
+    nav.classList.toggle('is-solid', hero.getBoundingClientRect().bottom <= nav.offsetHeight);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+<script id="hero-v12-hover-split">
+(function () {
+  var hero = document.getElementById('hero');
+  var title = hero && hero.querySelector('.xx-hmin__title');
+  if (!title) return;
+  var tagK = hero.querySelector('.xx-hsplit__tag--kyiv');
+  var GAP = 28;                         // air between the words and the line
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 50, target = 50, side = 0, raf = 0;
+
+  // edges of the headline text itself (not its 980px box) as % of the hero
+  function textEdges() {
+    var r = document.createRange(); r.selectNodeContents(title);
+    var t = r.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    return { start: (t.left - h.left - GAP) / h.width * 100, end: (t.right - h.left + GAP) / h.width * 100 };
+  }
+  function aim() {
+    var e = textEdges();
+    target = side < 0 ? e.end : side > 0 ? e.start : 50;
+    target = Math.max(0, Math.min(100, target));
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+  function step() {
+    raf = 0;
+    cur = reduce ? target : cur + (target - cur) * 0.09;   // eased glide, ~0.6s
+    if (Math.abs(target - cur) < 0.05) cur = target;
+    hero.style.setProperty('--split', cur + '%');
+    if (tagK) tagK.style.opacity = cur < 12 ? 0 : 1;
+    if (cur !== target) raf = requestAnimationFrame(step);
+  }
+  function setSide(s) { if (s !== side) { side = s; aim(); } }
+  function sideAt(x) {
+    var h = hero.getBoundingClientRect(), p = (x - h.left) / h.width * 100;
+    // small dead band around the middle so the line does not flip back and forth on the seam
+    if (p < 48) return -1; if (p > 52) return 1; return side;
+  }
+
+  hero.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') setSide(sideAt(e.clientX)); });
+  hero.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') setSide(0); });
+  /* ── mobile v3 touch logic ──
+     SLIDE: a horizontal drag anywhere on the photo moves the line 1:1 under the finger (vertical swipes still scroll:
+            .xx-hmin has touch-action: pan-y, so the browser keeps vertical pans and hands us the horizontal ones).
+            On release it snaps, using where the line is plus the flick speed: past 65% → Kyiv opens, under 35% → London
+            opens, otherwise back to 50/50.
+     TAP:   a tap without dragging opens that half; a second tap resets (same as before).
+     HINT:  phones have no hover, so once on load the line is nudged to 62% and back — a small push, not a full open. */
+  var drag = null, dragged = false, touched = false;
+  function setSplit(v) {                       // direct, no easing — used while the finger is down
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    cur = target = Math.max(0, Math.min(100, v));
+    hero.style.setProperty('--split', cur + '%');
+    if (tagK) tagK.style.opacity = cur < 12 ? 0 : 1;
+  }
+  function glideTo(v) { target = v; if (!raf) raf = requestAnimationFrame(step); }
+  hero.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' || e.target.closest('a, button, input, select, textarea')) return;
+    touched = true; dragged = false;
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, s0: cur, x: e.clientX, t: performance.now(), v: 0, on: false };
+  });
+  hero.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.on) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;   // not a horizontal push yet
+      drag.on = dragged = true; hero.classList.add('is-dragging');
+      try { hero.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    var w = hero.getBoundingClientRect().width, now = performance.now(), dt = Math.max(1, now - drag.t);
+    drag.v = (e.clientX - drag.x) / w * 100 / dt;                    // % per ms, for the flick
+    drag.x = e.clientX; drag.t = now;
+    setSplit(drag.s0 + dx / w * 100);
+  });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var was = drag.on, proj = cur + drag.v * 180;                    // where a flick would carry the line
+    drag = null; hero.classList.remove('is-dragging');
+    if (!was) return;
+    side = proj > 65 ? -1 : proj < 35 ? 1 : 0;
+    aim();
+  }
+  hero.addEventListener('pointerup', endDrag);
+  hero.addEventListener('pointercancel', endDrag);                   // browser took over for a vertical scroll
+  hero.addEventListener('click', function (e) {
+    if (e.pointerType === 'mouse' || (!e.pointerType && !touched)) return;
+    if (dragged) { dragged = false; return; }                        // the release of a slide is not a tap
+    if (e.target.closest('a, button, input, select, textarea')) return;
+    var s = sideAt(e.clientX); side = (s === side ? 0 : s); aim();   // tap a half to open it, tap again to reset
+  });
+  if (window.matchMedia && window.matchMedia('(hover: none)').matches && !reduce) {
+    setTimeout(function () {
+      if (touched || side) return;
+      glideTo(62);
+      setTimeout(function () { if (!touched && !side) glideTo(50); }, 900);
+    }, 1400);
+  }
+  window.addEventListener('resize', function () { if (side) aim(); });
+})();
+</script>
+<script>
+(function(){
+  var T2K = {"Entering a New Market":"service-entering-new-market-standalone.html","Fundraising":"service-fundraising-standalone.html","Buying or Selling Assets":"service-buyingselling-standalone.html","Forming Partnerships":"service-partnerships-standalone.html","Business Ownership":"service-business-ownership-standalone.html","Relocation":"service-relocation-standalone.html","Investment Portfolio":"service-investment-portfolio-standalone.html","Succession":"service-succession-standalone.html"};
+  function nav(key, hash){
+    window.parent.postMessage({type:"navigate",page:key,hash:hash||""},"*");
+  }
+  document.querySelectorAll(".xx-nav__link").forEach(function(l){
+    if(l.textContent.trim()==="What We Do"){
+      l.href="javascript:void(0)";
+      l.addEventListener("click",function(e){
+        e.preventDefault();
+        var el=document.getElementById("what-we-do");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+    }
+  });
+  document.querySelectorAll(".xx-trigger-btn").forEach(function(c){
+    var t=c.querySelector(".xx-trigger-btn__title");
+    if(!t)return;
+    var title=t.textContent.trim();
+    var target=T2K[title];
+    if(target){
+      c.href="javascript:void(0)";
+      c.style.cursor="pointer";
+      c.addEventListener("click",function(e){e.preventDefault();nav(target);});
+    }
+  });
+  
+  document.querySelectorAll(".xx-hero-tile").forEach(function(t){
+    t.addEventListener("click",function(e){
+      e.preventDefault();
+      var el=document.getElementById("what-we-do");
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  
+  document.querySelectorAll(".xx-btn--ghost").forEach(function(b){
+    if(b.textContent.trim().toLowerCase().indexOf("what we do")>=0){
+      b.addEventListener("click",function(e){
+        e.preventDefault();
+        var el=document.getElementById("what-we-do");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+    }
+  });
+  var brand=document.querySelector(".xx-nav__brand");
+  if(brand){
+    brand.style.cursor="pointer";
+    brand.addEventListener("click",function(e){
+      e.preventDefault();
+      nav("home-standalone-real-headlines-insights-images-cookies.html");
+    });
+  }
+  // Listen for scroll commands from parent
+  window.addEventListener("message",function(e){
+    if(e.data&&e.data.type==="scrollTo"){
+      var el=document.getElementById(e.data.id);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  });
+})();
+</script>
+<script id="industry-links">
+(function(){
+  var M={"Fashion":"industry-fashion-v2.html","Investments":"industry-investments.html","Miltech":"industry-miltech-v2.html"};
+  document.querySelectorAll(".xx-nav__link, .xx-nav__mobile-menu a, .xx-footer a").forEach(function(a){
+    var k=M[a.textContent.trim()];
+    if(!k)return;
+    a.href="javascript:void(0)";
+    a.style.cursor="pointer";
+    a.addEventListener("click",function(e){e.preventDefault();window.parent.postMessage({type:"navigate",page:k,hash:""},"*");});
+  });
+})();
+</script>
+<script id="hero-kyiv-links">
+(function(){
+  function go(e){e.preventDefault();var el=document.getElementById("what-we-do");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
+  document.querySelectorAll(".xx-hmin__link, .xx-hmin__textlink").forEach(function(a){a.addEventListener("click",go);});
+})();
+</script>
+<script id="hero-line-from-buttons-js">
+(function () {
+  var hero = document.getElementById("hero"); if (!hero) return;
+  function place() {
+    var c = hero.querySelector(".xx-hmin__ctas"), f = hero.querySelector(".xx-hmin__foot");
+    if (!c || !f) return;
+    var hr = hero.getBoundingClientRect(), cr = c.getBoundingClientRect(), fr = f.getBoundingClientRect();
+    if (hr.height < 100 || cr.height < 1) return;
+    hero.style.setProperty("--line-top", Math.max(0, Math.round(cr.top - hr.top - 24)) + "px");
+    hero.style.setProperty("--line-bot", Math.max(0, Math.round(hr.bottom - fr.top + 16)) + "px");
+  }
+  place(); addEventListener("load", place); addEventListener("resize", place);
+  if (document.fonts) { document.fonts.ready.then(place); document.fonts.addEventListener("loadingdone", place); }
+  if (window.ResizeObserver) new ResizeObserver(place).observe(hero);
+})();
+</script>
+<script id="proto-nav-v7">
+(function () {
+  var HOME = "home-standalone-real-headlines-insights-images-cookies.html", ABOUT = "about-v4_EN.html", CONTACTS = "contacts-standalone-v3.html";
+  var here = document.documentElement.getAttribute("data-proto-page") || "";
+  // the menu must sit above the page's first section (on the industry pages the hero covered it, so no menu link could be clicked)
+  var bar = document.querySelector(".xx-nav");
+  if (bar) { var cs = getComputedStyle(bar); if (cs.position === "static") bar.style.position = "relative"; if (!(parseInt(cs.zIndex, 10) >= 60)) bar.style.zIndex = "60"; }
+  var M = { "Fashion": ["industry-fashion-v2.html", ""], "Investments": ["industry-investments.html", ""], "Miltech": ["industry-miltech-v2.html", ""],
+            "About": [ABOUT, ""], "Career": [ABOUT, "careers"], "Contacts": [CONTACTS, ""], "What We Do": [HOME, "what-we-do"] };
+  // Career right after About, in the desktop menu and in the phone menu
+  document.querySelectorAll(".xx-nav__links, .xx-nav__mobile-menu, .xx-footer__col").forEach(function (box) {
+    if (box.querySelector("[data-career]")) return;
+    var about = Array.prototype.filter.call(box.querySelectorAll("a"), function (a) { return a.textContent.trim() === "About"; })[0];
+    if (!about) return;
+    var c = about.cloneNode(false); c.textContent = "Career"; c.setAttribute("data-career", "1");
+    c.classList.remove("is-current"); c.classList.remove("xx-nav__link--active"); c.removeAttribute("onclick"); c.href = "#";
+    about.parentNode.insertBefore(c, about.nextSibling);
+  });
+  function scrollTo(id) { var el = id ? document.getElementById(id) : null; if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); else if (!id) window.scrollTo({ top: 0, behavior: "smooth" }); }
+  window.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".xx-nav a, .xx-nav__mobile-menu a, .xx-footer a");
+    if (!a) return;
+    var t = M[a.textContent.trim()]; if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var mm = document.querySelector(".xx-nav__mobile-menu"); if (mm) mm.classList.remove("open");
+    if (t[0] === here) scrollTo(t[1]);
+    else window.parent.postMessage({ type: "navigate", page: t[0], hash: t[1] }, "*");
+  }, true);
+  var brand = document.querySelector(".xx-nav__brand");
+  if (brand) { brand.style.cursor = "pointer"; brand.addEventListener("click", function (e) { e.preventDefault(); if (here === HOME) scrollTo(""); else window.parent.postMessage({ type: "navigate", page: HOME, hash: "" }, "*"); }); }
+  window.addEventListener("message", function (e) { if (e.data && e.data.type === "scrollTo") scrollTo(e.data.id); });
+})();
+</script>
+<script id="proto-mobile-menu-js">
+(function () {
+  var m = document.querySelector('.xx-nav__mobile-menu'), b = document.querySelector('.xx-nav__burger');
+  if (!m || !b) return;
+  b.addEventListener('click', function () { m.classList.add('open'); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a, button')) m.classList.remove('open'); });
+})();
+</script>
+<script id="proto-mobile-plaques">
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.xx-trigger-btn').forEach(function (btn) {
+    var title = btn.querySelector('.xx-trigger-btn__title');
+    if (title && !btn.querySelector('.xx-trigger-btn__expand-icon')) {
+      var icon = document.createElement('span'); icon.className = 'xx-trigger-btn__expand-icon'; icon.textContent = '+';
+      btn.insertBefore(icon, title.nextSibling);
+    }
+    btn.addEventListener('click', function (e) {
+      if (window.innerWidth > 768) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var was = this.classList.contains('expanded'), dock = this.closest('.xx-trigger-dock');
+      if (dock) dock.querySelectorAll('.xx-trigger-btn').forEach(function (b) { b.classList.remove('expanded'); var ic = b.querySelector('.xx-trigger-btn__expand-icon'); if (ic) ic.textContent = '+'; });
+      if (!was) { this.classList.add('expanded'); var ic = this.querySelector('.xx-trigger-btn__expand-icon'); if (ic) ic.textContent = '\u2212'; }
+    }, true);
+  });
+});
+</script>
 </body>
 </html>

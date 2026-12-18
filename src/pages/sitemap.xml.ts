@@ -4,9 +4,11 @@ import { published, type Section } from '../lib';
 
 // Home page, the service pages (public/services/<slug>/, written by
 // scripts/import-services.mjs), the two section pages, every published article.
-// m.html stays out: it carries a canonical to the home page.
+// m.html stays out: it only sends phones on to the home page.
 export const GET: APIRoute = async ({ site }) => {
   const rows: [string, Date | undefined][] = [['/', undefined]];
+  // About, Contacts and the industries (scripts/import-pages.mjs).
+  for (const p of ['/about/', '/contacts/', '/industries/fashion/', '/industries/investments/', '/industries/miltech/']) rows.push([p, undefined]);
   for (const d of readdirSync('public/services', { withFileTypes: true })) {
     if (d.isDirectory() && d.name !== 'img') rows.push([`/services/${d.name}/`, undefined]);
   }
