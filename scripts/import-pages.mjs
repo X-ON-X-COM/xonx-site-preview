@@ -266,6 +266,10 @@ for (const [key, path, title, file] of PAGES) {
     const end = h.lastIndexOf('</body>');
     h = h.slice(0, end) + `<script>\n${wipJs}\n</script>\n` + h.slice(end);
   }
+  // Vacancies are published without pay: no salary tag, no salary or bonus tile.
+  h = h.replace(/<span>\$[\d,]+&ndash;[\d,]+ net<\/span>/g, '')
+    .replace(/<span><b>\$[\d,]+&ndash;[\d,]+<\/b>net a month[^<]*<\/span>/g, '')
+    .replace(/<span><b>[^<]*%<\/b>annual bonus<\/span>/g, '');
   // The language switch stays on phones, next to the burger.
   h = h.replace('</head>', () => `<style>@media (max-width: 920px) { .xx-nav__right .xx-lang { display: inline-block !important; margin-right: 14px; } }</style>\n</head>`);
 
